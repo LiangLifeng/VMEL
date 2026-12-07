@@ -28,3 +28,5 @@
 ## 执行和验收
 
 localHPC Slurm 作业 1023822 在 `big` 队列以 1 CPU、1 GiB 配额完成，`COMPLETED`、ExitCode `0:0`，显式成功标记存在。Python 3.14.3 / NumPy 2.4.2，确定性穷举，无随机种子，程序计时 0.09 秒，峰值 RSS 30,312 KiB。最大矩阵 70 × 70，全部声明的断言通过。脚本、输入生成规则、运行命令、负谱及全部对照结果有本地和 HPC 证据。真实 Sylph 文件只核实路径和可读性，未读取表内数据。此附录不改变 Issue #1 的签核状态。
+
+复算命令、代码和验收清单见 [E00 验证材料](../validation/e00/README.md)，发布的聚合结果见 [theory.json](../validation/e00/expected/theory.json)。

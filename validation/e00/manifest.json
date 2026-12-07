@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "issue": "https://github.com/LiangLifeng/VMEL/issues/1",
+  "protocol_base_commit": "ba4baea478abe7b7805dcbbd82ad44aad2711eac",
+  "status": "awaiting_owner_signoff",
+  "inputs": {
+    "enterotypes_commit": "460130766b5f385ab6777555a2e0a2600cab0c8e",
+    "sha256": {
+      "data/motusMatrix_Genuslevel_gtdb_adults_filtered.rds": "0f0d65baa4c3876c65b69f1451b54cac8ee4ab6af4f05fcd7ffc9472d60ffcdb",
+      "data/metadata.rds": "6c64149afb6418d2785a6657a93abb6f1034d3b9f5059b8138507b36740f8abd",
+      "data/EnterotypeAssignment_fuzzyClustering_k3_Patel_2020_RIFSYS.tsv": "7c5163cd8baee372a43c9fac2ad8a5ed901936e36d84ee8fe74b2e37282a9d3f"
+    }
+  },
+  "reference_verification": {
+    "keller_audit": {
+      "R": "4.2.1",
+      "packages": [
+        "base R"
+      ],
+      "random_seed": null,
+      "result": "PASS"
+    },
+    "theory": {
+      "python": "3.14.3",
+      "numpy": "2.4.2",
+      "random_seed": null,
+      "result": "PASS",
+      "slurm": {
+        "partition": "big",
+        "cpu": 1,
+        "memory_gib": 1,
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "program_elapsed_seconds": 0.09,
+      "max_rss_kib": 30312
+    }
+  },
+  "publication_recheck": {
+    "keller_audit": "byte-identical on replay with R 4.2.1, trailing separators trimmed for the published aggregate table",
+    "theory": {
+      "python": "3.12.13",
+      "numpy": "2.4.5",
+      "numeric_absolute_tolerance": 1e-10,
+      "result": "PASS"
+    }
+  },
+  "sha256": {
+    "README.md": "780b147ebf181701d1573d199d0e9260b7f0793cf11b90cdaeff1d6380993833",
+    "audit_keller.R": "0595c97a19467dc27f5705d645b0eef47e9276376a7976b33553c85aa892dad4",
+    "theory.py": "07c10268119d5e1e41b334ff6deb348c1258e2456c8cc7782c540a02d3280258",
+    "expected/keller_audit.tsv": "88b9ad1494f666c906974157c57ccf752c89327c7e466c383a07f42cdf863b9d",
+    "expected/theory.json": "126400fc9c75be622cd89e0ffad332552d757b59c99f41fbd0f1c089a512b559"
+  }
+}

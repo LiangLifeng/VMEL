@@ -1,0 +1,193 @@
+{
+  "runtime": {
+    "python": "3.14.3",
+    "numpy": "2.4.2"
+  },
+  "design": {
+    "lattice_denominator": 4,
+    "seed": null,
+    "spectral_absolute_tol": 1e-10
+  },
+  "simplex": [
+    {
+      "components": 2,
+      "n": 5,
+      "vertices": 2,
+      "points_all_components_positive": 3,
+      "euclidean": {
+        "positive_rank": 1,
+        "negative_rank": 0,
+        "min_eigenvalue": -2.2817346318650106e-16,
+        "positive_inertia_first_two_fraction": 1.0,
+        "negative_inertia_fraction": 0.0
+      },
+      "hellinger": {
+        "positive_rank": 2,
+        "negative_rank": 0,
+        "min_eigenvalue": -3.557163743683286e-17,
+        "positive_inertia_first_two_fraction": 1.0,
+        "negative_inertia_fraction": 0.0
+      },
+      "sqrt_jsd": {
+        "positive_rank": 4,
+        "negative_rank": 0,
+        "min_eigenvalue": 2.685103179891352e-18,
+        "positive_inertia_first_two_fraction": 0.9864846059799429,
+        "negative_inertia_fraction": 0.0
+      },
+      "jsd_as_dissimilarity": {
+        "positive_rank": 1,
+        "negative_rank": 3,
+        "min_eigenvalue": -0.14248064557090656,
+        "positive_inertia_first_two_fraction": 1.0,
+        "negative_inertia_fraction": 0.2328048467130739
+      }
+    },
+    {
+      "components": 3,
+      "n": 15,
+      "vertices": 3,
+      "points_all_components_positive": 3,
+      "euclidean": {
+        "positive_rank": 2,
+        "negative_rank": 0,
+        "min_eigenvalue": -4.943115910845817e-16,
+        "positive_inertia_first_two_fraction": 1.0,
+        "negative_inertia_fraction": 0.0
+      },
+      "hellinger": {
+        "positive_rank": 3,
+        "negative_rank": 0,
+        "min_eigenvalue": -5.176807577756787e-16,
+        "positive_inertia_first_two_fraction": 0.9549565828020166,
+        "negative_inertia_fraction": 0.0
+      },
+      "sqrt_jsd": {
+        "positive_rank": 11,
+        "negative_rank": 0,
+        "min_eigenvalue": 2.739038343037048e-17,
+        "positive_inertia_first_two_fraction": 0.9100196781970872,
+        "negative_inertia_fraction": 0.0
+      },
+      "jsd_as_dissimilarity": {
+        "positive_rank": 3,
+        "negative_rank": 11,
+        "min_eigenvalue": -0.30198897506362676,
+        "positive_inertia_first_two_fraction": 0.9979300353550523,
+        "negative_inertia_fraction": 0.24423677698772756
+      }
+    },
+    {
+      "components": 4,
+      "n": 35,
+      "vertices": 4,
+      "points_all_components_positive": 1,
+      "euclidean": {
+        "positive_rank": 3,
+        "negative_rank": 0,
+        "min_eigenvalue": -1.2930017697592367e-15,
+        "positive_inertia_first_two_fraction": 0.6666666666666667,
+        "negative_inertia_fraction": 0.0
+      },
+      "hellinger": {
+        "positive_rank": 4,
+        "negative_rank": 0,
+        "min_eigenvalue": -9.402222003932049e-16,
+        "positive_inertia_first_two_fraction": 0.6461654489444131,
+        "negative_inertia_fraction": 0.0
+      },
+      "sqrt_jsd": {
+        "positive_rank": 15,
+        "negative_rank": 0,
+        "min_eigenvalue": -8.626100925147588e-16,
+        "positive_inertia_first_two_fraction": 0.6168185643701394,
+        "negative_inertia_fraction": 0.0
+      },
+      "jsd_as_dissimilarity": {
+        "positive_rank": 7,
+        "negative_rank": 27,
+        "min_eigenvalue": -0.6236004533580989,
+        "positive_inertia_first_two_fraction": 0.6639105944910388,
+        "negative_inertia_fraction": 0.2547790487439974
+      }
+    },
+    {
+      "components": 5,
+      "n": 70,
+      "vertices": 5,
+      "points_all_components_positive": 0,
+      "euclidean": {
+        "positive_rank": 4,
+        "negative_rank": 0,
+        "min_eigenvalue": -2.84128021481066e-15,
+        "positive_inertia_first_two_fraction": 0.5000000000000001,
+        "negative_inertia_fraction": 0.0
+      },
+      "hellinger": {
+        "positive_rank": 5,
+        "negative_rank": 0,
+        "min_eigenvalue": -2.505019077886571e-15,
+        "positive_inertia_first_two_fraction": 0.4888347297233124,
+        "negative_inertia_fraction": 0.0
+      },
+      "sqrt_jsd": {
+        "positive_rank": 19,
+        "negative_rank": 0,
+        "min_eigenvalue": -1.424478204129304e-15,
+        "positive_inertia_first_two_fraction": 0.4684953535471558,
+        "negative_inertia_fraction": 0.0
+      },
+      "jsd_as_dissimilarity": {
+        "positive_rank": 9,
+        "negative_rank": 55,
+        "min_eigenvalue": -0.922920965660757,
+        "positive_inertia_first_two_fraction": 0.49666635885742927,
+        "negative_inertia_fraction": 0.26348304892458985
+      }
+    }
+  ],
+  "same_eas_different_distance": [
+    {
+      "eas": 0.49999999999999967,
+      "edvs": 0.24494897427831774,
+      "squared_distances": [
+        0.06000000000000003,
+        0.05999999999999997
+      ]
+    },
+    {
+      "eas": 0.4999999999999999,
+      "edvs": 0.3741657386773941,
+      "squared_distances": [
+        0.14000000000000007,
+        0.13999999999999999
+      ]
+    }
+  ],
+  "off_reference_fuzzifier_sensitivity": {
+    "1.5": {
+      "eas": 0.0249609984399376,
+      "edvs": 0.5656854249492381,
+      "squared_distances": [
+        0.32000000000000006,
+        2.0
+      ]
+    },
+    "2": {
+      "eas": 0.13793103448275867,
+      "edvs": 0.5656854249492381,
+      "squared_distances": [
+        0.32000000000000006,
+        2.0
+      ]
+    },
+    "2.5": {
+      "eas": 0.22763373260549336,
+      "edvs": 0.5656854249492381,
+      "squared_distances": [
+        0.32000000000000006,
+        2.0
+      ]
+    }
+  }
+}
