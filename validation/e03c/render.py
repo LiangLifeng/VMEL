@@ -132,13 +132,15 @@ function draw(){
   }
   const label=family.value==='nmf'?'Composition weight':'Membership';
   const fit=family.value==='nmf'?'rank '+dimension.value:'K = '+dimension.value+' · m = 2';
-  status.textContent=n.toLocaleString()+' profiles · '+fit+' · seed '+p.seed+' · '+p.status+
+  status.textContent=n.toLocaleString()+' profiles · '+fit+' · seed '+p.seed+' · '+p.status+' · frozen E03-B axes'+
     (p.undefined?' · '+p.undefined+' undefined normalized weights shown at zero':'')+' · drag to rotate';
   Plotly.react('plot',[{type:'scatter3d',mode:'markers',x:data.xyz[0],y:data.xyz[1],z:data.xyz[2],
-    name:label,marker:{size:2.65,color:colors,cmin:0,cmax:1,colorscale:'Viridis',opacity:.83,colorbar:{title:{text:label}}},
+    name:label,marker:{size:2.65,color:colors,cmin:0,cmax:1,colorscale:'Viridis',opacity:.83,
+      colorbar:{title:{text:label},len:.82,thickness:18}},
     customdata:colors,hovertemplate:label+' %{customdata:.3f}<extra></extra>'}],
-    {margin:{l:0,r:5,t:0,b:0},paper_bgcolor:'#fafaf7',uirevision:'frozen-frame',showlegend:false,
-     scene:{xaxis:{title:'Hellinger PC1'},yaxis:{title:'Hellinger PC2'},zaxis:{title:'Hellinger PC3'},aspectmode:'data'}},
+    {margin:{l:0,r:8,t:30,b:0},paper_bgcolor:'#fafaf7',uirevision:'frozen-frame',showlegend:false,
+     scene:{xaxis:{title:{text:'Hellinger PC1'}},yaxis:{title:{text:'Hellinger PC2'}},
+            zaxis:{title:{text:'Hellinger PC3'}},aspectmode:'data'}},
     {responsive:true,displaylogo:false});
 }
 family.addEventListener('change',setDimensions);
