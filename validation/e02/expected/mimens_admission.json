@@ -1,0 +1,10 @@
+{
+  "archive_shotgun_range_runs": 1264,
+  "cohort": "PRJEB37731",
+  "excluded_before_numeric_qc": {
+    "absent_from_sylph_matrix": 97
+  },
+  "eligible_metadata_records": 1167,
+  "eligible_subjects": 49,
+  "eligible_with_existing_nmf_cst": 1155
+}

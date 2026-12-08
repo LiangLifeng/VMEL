@@ -1,0 +1,53 @@
+{
+  "scope": "prefinal named species only; stable lineage-qualified SGB labels omitted",
+  "species": 1988,
+  "training_samples": 384,
+  "heldout_samples": 96,
+  "embedding_distance_spearman": {
+    "euclidean__hellinger": 0.8903406234020176,
+    "euclidean__sqrt_jsd": 0.9045641445125056,
+    "hellinger__sqrt_jsd": 0.9962684373532403
+  },
+  "geometry": {
+    "euclidean": {
+      "first_three_positive_inertia": [
+        0.6535086413090643,
+        0.17608693916595322,
+        0.03952000411883014
+      ],
+      "positive_rank": 285,
+      "negative_rank": 0,
+      "negative_absolute_inertia_fraction": -0.0
+    },
+    "hellinger": {
+      "first_three_positive_inertia": [
+        0.4254197432521258,
+        0.19075677479224765,
+        0.07133150870036653
+      ],
+      "positive_rank": 322,
+      "negative_rank": 0,
+      "negative_absolute_inertia_fraction": -0.0
+    },
+    "sqrt_jsd": {
+      "first_three_positive_inertia": [
+        0.4182732429595652,
+        0.18350862031947546,
+        0.06541729335168166
+      ],
+      "positive_rank": 379,
+      "negative_rank": 0,
+      "negative_absolute_inertia_fraction": -0.0
+    },
+    "jsd": {
+      "first_three_positive_inertia": [
+        0.44829969834668326,
+        0.22779294356865135,
+        0.0773743388278892
+      ],
+      "positive_rank": 131,
+      "negative_rank": 248,
+      "negative_absolute_inertia_fraction": 0.13515162708143916
+    }
+  }
+}
