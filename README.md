@@ -28,6 +28,7 @@ VMEL is an independent research project. PIFM-based functional analysis is a lat
 - [Experiment roadmap](docs/EXPERIMENT_ROADMAP.md)
 - [E03 landscape and sample-size validation](docs/E03_LANDSCAPE.md)
 - [E03-B global ecological landscape design](docs/E03B_GLOBAL_DESIGN.md)
+- [E03-B global ecological landscape scientific review](docs/GLOBAL_LANDSCAPE_REPORT.md)
 - [E03 model comparison baseline](docs/E03_DEVELOPMENT_BASELINE.md)
 - [Agent development instructions](AGENTS.md)
 

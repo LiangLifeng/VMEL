@@ -1,0 +1,174 @@
+{
+  "euclidean": {
+    "leading_eigenvalues": [
+      4821.867006774638,
+      1958.9689115143046,
+      438.6031742005819,
+      338.3565808037545,
+      206.45434094583464,
+      191.01234222171126,
+      176.39745453014393,
+      153.61018988704012,
+      120.75199628293484,
+      106.263586207564
+    ],
+    "relative_inertia": [
+      0.5021528707079892,
+      0.20400850151249075,
+      0.04567646571691359,
+      0.03523670979204302,
+      0.02150031094396009,
+      0.01989216953775932,
+      0.01837016409897713,
+      0.015997081154126007,
+      0.012575204063489043,
+      0.011066370099151119
+    ],
+    "total_inertia": 9602.388611213653,
+    "axis_tolerance": 4.821867006774638e-07,
+    "gram_side": 2102
+  },
+  "hellinger": {
+    "leading_eigenvalues": [
+      2418.901170323598,
+      1279.5954887253142,
+      335.23826763793056,
+      281.4784519323149,
+      210.60160771560606,
+      171.0520956854173,
+      154.66691301924328,
+      146.28640765914912,
+      128.7554753322793,
+      113.97916102420737
+    ],
+    "relative_inertia": [
+      0.3544051775487866,
+      0.1874798656249578,
+      0.0491174171235256,
+      0.041240800557339106,
+      0.030856283460528582,
+      0.025061688788786868,
+      0.022661014613579514,
+      0.021433145312207687,
+      0.018864601685818487,
+      0.016699650773347625
+    ],
+    "total_inertia": 6825.242190460431,
+    "axis_tolerance": 2.418901170323598e-07,
+    "gram_side": 2102
+  },
+  "landmark_fidelity": {
+    "first": {
+      "status": "passed",
+      "training_rows": 2080,
+      "test_rows": 520,
+      "test_units": 520,
+      "thresholds": {
+        "distance_rank": 0.98,
+        "mean_top10_overlap": 0.75,
+        "relative_rmse": 0.12
+      },
+      "tested": [
+        {
+          "landmarks": 256,
+          "distance_rank": 0.9983574087700453,
+          "mean_top10_overlap": 0.6855769230769231,
+          "relative_rmse": 0.041541733141598085,
+          "pass": false
+        },
+        {
+          "landmarks": 512,
+          "distance_rank": 0.9990305437164622,
+          "mean_top10_overlap": 0.74,
+          "relative_rmse": 0.037688334954980925,
+          "pass": false
+        },
+        {
+          "landmarks": 768,
+          "distance_rank": 0.995240147411584,
+          "mean_top10_overlap": 0.6425000000000001,
+          "relative_rmse": 0.11777464026800158,
+          "pass": false
+        },
+        {
+          "landmarks": 1024,
+          "distance_rank": 0.9997213216262681,
+          "mean_top10_overlap": 0.8534615384615385,
+          "relative_rmse": 0.018315221135818585,
+          "pass": true
+        }
+      ],
+      "chosen_landmarks": 1024,
+      "exact_witness_negative_inertia": -0.0
+    },
+    "second": {
+      "status": "passed",
+      "training_rows": 2080,
+      "test_rows": 520,
+      "test_units": 520,
+      "thresholds": {
+        "distance_rank": 0.98,
+        "mean_top10_overlap": 0.75,
+        "relative_rmse": 0.12
+      },
+      "tested": [
+        {
+          "landmarks": 1024,
+          "distance_rank": 0.994286178837759,
+          "mean_top10_overlap": 0.7473076923076923,
+          "relative_rmse": 0.10226176219436794,
+          "pass": false
+        },
+        {
+          "landmarks": 1280,
+          "distance_rank": 0.9990365963157075,
+          "mean_top10_overlap": 0.826923076923077,
+          "relative_rmse": 0.04060795426588616,
+          "pass": true
+        }
+      ],
+      "chosen_landmarks": 1280,
+      "exact_witness_negative_inertia": -0.0
+    },
+    "common_units": 0,
+    "first_confirmation": {
+      "status": "passed",
+      "training_rows": 2080,
+      "test_rows": 520,
+      "test_units": 520,
+      "thresholds": {
+        "distance_rank": 0.98,
+        "mean_top10_overlap": 0.75,
+        "relative_rmse": 0.12
+      },
+      "tested": [
+        {
+          "landmarks": 1280,
+          "distance_rank": 0.9995934055219005,
+          "mean_top10_overlap": 0.8267307692307694,
+          "relative_rmse": 0.028335604282988695,
+          "pass": true
+        }
+      ],
+      "chosen_landmarks": 1280,
+      "exact_witness_negative_inertia": -0.0
+    }
+  },
+  "landmark_count": 1280,
+  "sqrt_jsd": {
+    "eigenvalue_absolute_tolerance": 1.518165562648943e-08,
+    "positive_rank": 1030,
+    "negative_rank": 0,
+    "first_three_positive_inertia": [
+      0.32579313566859125,
+      0.19240226839006286,
+      0.05218728188200433
+    ],
+    "negative_absolute_inertia_fraction": -0.0,
+    "training_projection_max_abs_error": 4.440892098500626e-15,
+    "estimator": "landmark_pcoa",
+    "reference_rows": 1280,
+    "training_pool_rows": 19689,
+    "cross_kernel_reference_max_abs_error": 4.440892098500626e-15
+  }
+}

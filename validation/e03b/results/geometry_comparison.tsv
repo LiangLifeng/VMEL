@@ -1,0 +1,7 @@
+comparison	first	second	matched_rows	witness_rows	original_distance_spearman	axis3_distance_spearman	aligned_rmse
+matched_global_rows	euclidean	hellinger	19689	600	0.7223258318299134	0.9510752402359224	
+matched_global_rows	euclidean	sqrt_jsd	19689	600	0.7402455921772036	0.9640946315213906	
+matched_global_rows	hellinger	sqrt_jsd	19689	600	0.9918128509791738	0.9933635516169219	
+accepted_E03A_vs_E03B_same_records	euclidean	euclidean	10016	600		0.9894431835498064	0.10203819352275177
+accepted_E03A_vs_E03B_same_records	hellinger	hellinger	10016	600		0.9770876121537658	0.13321445289788664
+accepted_E03A_vs_E03B_same_records	sqrt_jsd	sqrt_jsd	10016	600		0.9815704453599507	0.11295340486551353

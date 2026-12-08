@@ -1,0 +1,155 @@
+{
+  "candidates": 19866,
+  "eligible": 19689,
+  "features": 2102,
+  "by_frame_disposition": [
+    {
+      "frame": "inhouse_China",
+      "disposition": "included",
+      "samples": 10016
+    },
+    {
+      "frame": "legacy_VIRGO",
+      "disposition": "included",
+      "samples": 554
+    },
+    {
+      "frame": "open_catalog",
+      "disposition": "catalogue_site_outside_vaginal_scope",
+      "samples": 151
+    },
+    {
+      "frame": "open_catalog",
+      "disposition": "included",
+      "samples": 9119
+    },
+    {
+      "frame": "open_catalog",
+      "disposition": "same_registered_biosample_extra_run",
+      "samples": 26
+    }
+  ],
+  "cell_states": {
+    "source_na": 1861959,
+    "source_zero": 39618395,
+    "source_positive": 277978,
+    "invalid_cells": 0,
+    "fill_conflict_cells": 0
+  },
+  "closed_mass_range": [
+    99.99910000000004,
+    100.00100000000003
+  ],
+  "retained_mass_quantiles": [
+    99.99910000000004,
+    99.99980000000001,
+    100.0,
+    100.00019999999998,
+    100.00100000000003
+  ],
+  "exact_profiles": 18714,
+  "identical_composition_groups": 45,
+  "identical_composition_excess_rows": 975,
+  "known_subject_rows": 1167,
+  "known_subjects": 49,
+  "mimens_catalog": 1316,
+  "mimens_preexisting_keys": 1167,
+  "mimens_keys_appended": 0,
+  "countries": {
+    "China": 11126,
+    "France": 718,
+    "Denmark": 1316,
+    "unknown": 65,
+    "USA": 3603,
+    "Sweden": 1626,
+    "Barbados": 15,
+    "Ireland": 89,
+    "New Zealand": 25,
+    "Canada": 7,
+    "Zambia": 282,
+    "Fiji": 10,
+    "Kenyan": 17,
+    "Peru": 124,
+    "Spain": 89,
+    "Malawi": 435,
+    "Austria": 48,
+    "South Korea": 10,
+    "Italy": 19,
+    "Luxembourg": 11,
+    "Israel": 51,
+    "pooled_counts_below_five": 3
+  },
+  "cohorts": {
+    "inhouse_China": 10016,
+    "CNP0004711": 141,
+    "PRJEB59811": 718,
+    "PRJEB37731": 1316,
+    "PRJEB43447": 36,
+    "PRJEB64671": 350,
+    "PRJEB72779": 177,
+    "PRJEB72778": 177,
+    "PRJEB74625": 1272,
+    "PRJEB34744": 15,
+    "PRJEB34536": 89,
+    "PRJEB45093": 29,
+    "PRJEB51898": 44,
+    "PRJNA706070": 576,
+    "VIRGO": 554,
+    "PRJNA1224438": 211,
+    "PRJNA576566": 66,
+    "PRJNA612083": 35,
+    "PRJNA701480": 25,
+    "PRJNA707585": 24,
+    "PRJNA718445": 7,
+    "PRJNA762089": 282,
+    "PRJNA779415": 47,
+    "PRJNA695070": 92,
+    "PRJNA797778": 362,
+    "PRJNA815812": 43,
+    "PRJNA826539": 10,
+    "PRJNA208535": 164,
+    "PRJNA838641": 17,
+    "PRJNA275349": 28,
+    "PRJNA876771": 72,
+    "PRJNA971360": 37,
+    "PRJNA798061": 78,
+    "PRJNA1077994": 124,
+    "PRJNA1127777": 95,
+    "PRJNA1133690": 89,
+    "PRJNA1179925": 435,
+    "PRJNA1219227": 698,
+    "PRJNA1274191": 48,
+    "PRJNA1288683": 10,
+    "PRJNA352475": 19,
+    "PRJNA379120": 11,
+    "PRJNA288562": 101,
+    "CNP0006125": 470,
+    "PRJCA031189": 120,
+    "PRJEB34085": 51,
+    "PRJNA639592": 196,
+    "PRJNA1086504": 107,
+    "pooled_counts_below_five": 5
+  },
+  "site": {
+    "unknown": 15813,
+    "vaginal_catalogue": 2525,
+    "vaginal_archive": 1316,
+    "cervicovaginal": 35
+  },
+  "unknown_fields": {
+    "age": 16378,
+    "pregnancy": 12763,
+    "site": 15813,
+    "assay": 15813,
+    "country": 65
+  },
+  "legacy_sources": {
+    "VMGC_source_and_accession_match": 554
+  },
+  "legacy_site_counts": {
+    "vaginal_catalogue": 554
+  },
+  "legacy_exact_catalogue_matches": 554,
+  "features_positive_in_admitted": 2094,
+  "missing_cell_interpretation": "Unreported in the aligned pre-fill export. Detection and assessability require upstream evidence."
+}

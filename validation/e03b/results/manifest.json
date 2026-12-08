@@ -1,0 +1,43 @@
+{
+  "analysis_source_commit": "100e2619574bb807ca0f156df7001fb18af47303",
+  "software": {
+    "python": "3.14.3",
+    "numpy": "2.4.2",
+    "scipy": "1.18.0"
+  },
+  "kind": "aggregate_only",
+  "files": {
+    "audit_summary.json": {
+      "bytes": 3505,
+      "sha256": "bfa3c5df7103c824fd54568761ce2ae616b266cf3f746a7b55014a3f7967ed9e"
+    },
+    "density_summary.tsv": {
+      "bytes": 3709,
+      "sha256": "e3dc30048f9760c9e9d0a57ec077f38470a5610647aa3ee50707949bcecb5197"
+    },
+    "ecological_gradient.tsv": {
+      "bytes": 402747,
+      "sha256": "7f680f55b0d1a930d99b81a21c9bbc1fdd60108ca363f988d4dc7f4ec7bb4406"
+    },
+    "endpoint_composition.tsv": {
+      "bytes": 36876,
+      "sha256": "279f47c6ef8d1d74ae18eed1ef4750b431badb52dea32409e972d8306154403a"
+    },
+    "geometry_comparison.tsv": {
+      "bytes": 692,
+      "sha256": "3a5cc893afd4e1ac1ac98140b178d54e512e4acfa4d2dce0cfbccbb0393ec3f2"
+    },
+    "geometry_diagnostics.json": {
+      "bytes": 4673,
+      "sha256": "d0a4959274491689bb09fbe59b4f7875fcc33176ff045bef08dbd1313b6251e7"
+    },
+    "population_audit.tsv": {
+      "bytes": 214,
+      "sha256": "9722a9d51221ab15b9175e89a078e5b2f65b14cd272292db6cccd9d203688a03"
+    },
+    "robustness_summary.tsv": {
+      "bytes": 28087,
+      "sha256": "86d4e47bffaaad0f89204e6990ce4ec8a4bb58c1aa63ca99508397e1432ed229"
+    }
+  }
+}

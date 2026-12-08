@@ -1,0 +1,482 @@
+region	facet	label	n	value	nonzero	mean_abundance
+all_profiles	Shannon_natural_log	q25	19689	0.09390314694815023		
+all_profiles	Shannon_natural_log	median	19689	0.4696912230877995		
+all_profiles	Shannon_natural_log	q75	19689	1.0264164347296885		
+all_profiles	dominance	q25	19689	0.5888735888735889		
+all_profiles	dominance	median	19689	0.8787550000000001		
+all_profiles	dominance	q75	19689	0.984871015128985		
+all_profiles	original_Hellinger_k30	q25	19689	0.05165961993402148		
+all_profiles	original_Hellinger_k30	median	19689	0.12206922060527031		
+all_profiles	original_Hellinger_k30	q75	19689	0.34558498244261326		
+all_profiles	dominant_count	s__Lactobacillus_crispatus	19689	7160		
+all_profiles	dominant_count	s__Lactobacillus_iners	19689	5842		
+all_profiles	dominant_count	s__Bifidobacterium_swidsinskii	19689	1241		
+all_profiles	dominant_count	s__Bifidobacterium_vaginale	19689	804		
+all_profiles	dominant_count	s__Bifidobacterium_leopoldii	19689	400		
+all_profiles	dominant_count	s__Bifidobacterium_sp947252975	19689	325		
+all_profiles	dominant_count	s__Lactobacillus_gasseri	19689	304		
+all_profiles	dominant_count	s__Lactobacillus_jensenii	19689	276		
+all_profiles	top_mean_composition	s__Lactobacillus_crispatus	19689	0.34689786913829385	11853	
+all_profiles	top_mean_composition	s__Lactobacillus_iners	19689	0.28011277022067643	14191	
+all_profiles	top_mean_composition	s__Bifidobacterium_swidsinskii	19689	0.04361988735816244	4534	
+all_profiles	top_mean_composition	s__Bifidobacterium_vaginale	19689	0.03984026130423468	7010	
+all_profiles	top_mean_composition	s__Fannyhessea_vaginae	19689	0.020682582895201883	5663	
+all_profiles	top_mean_composition	s__Lactobacillus_jensenii	19689	0.019879213044582254	4606	
+all_profiles	top_mean_composition	s__Bifidobacterium_leopoldii	19689	0.017866946249185486	3685	
+all_profiles	top_mean_composition	s__Lactobacillus_gasseri	19689	0.016593968788049782	3402	
+all_profiles	top_mean_composition	s__Bifidobacterium_sp947252975	19689	0.016031134403369438	2961	
+all_profiles	top_mean_composition	s__Lactobacillus_mulieris	19689	0.011678639137688199	2493	
+all_profiles	cohort_count	inhouse_China	19689	10016		
+all_profiles	cohort_count	PRJEB37731	19689	1316		
+all_profiles	cohort_count	PRJEB74625	19689	1272		
+all_profiles	cohort_count	PRJEB59811	19689	718		
+all_profiles	cohort_count	PRJNA1219227	19689	698		
+all_profiles	cohort_count	PRJNA706070	19689	576		
+all_profiles	cohort_count	VIRGO	19689	554		
+all_profiles	cohort_count	CNP0006125	19689	470		
+all_profiles	cohort_count	PRJNA1179925	19689	435		
+all_profiles	cohort_count	PRJNA797778	19689	362		
+all_profiles	cohort_count	PRJEB64671	19689	350		
+all_profiles	cohort_count	PRJNA762089	19689	282		
+all_profiles	cohort_count	PRJNA1224438	19689	211		
+all_profiles	cohort_count	PRJNA639592	19689	196		
+all_profiles	cohort_count	PRJEB72779	19689	177		
+all_profiles	cohort_count	PRJEB72778	19689	177		
+all_profiles	cohort_count	PRJNA208535	19689	164		
+all_profiles	cohort_count	CNP0004711	19689	141		
+all_profiles	cohort_count	PRJNA1077994	19689	124		
+all_profiles	cohort_count	PRJCA031189	19689	120		
+all_profiles	cohort_count	PRJNA1086504	19689	107		
+all_profiles	cohort_count	PRJNA288562	19689	101		
+all_profiles	cohort_count	PRJNA1127777	19689	95		
+all_profiles	cohort_count	PRJNA695070	19689	92		
+all_profiles	cohort_count	PRJEB34536	19689	89		
+all_profiles	cohort_count	PRJNA1133690	19689	89		
+all_profiles	cohort_count	PRJNA798061	19689	78		
+all_profiles	cohort_count	PRJNA876771	19689	72		
+all_profiles	cohort_count	PRJNA576566	19689	66		
+all_profiles	cohort_count	PRJEB34085	19689	51		
+all_profiles	cohort_count	PRJNA1274191	19689	48		
+all_profiles	cohort_count	PRJNA779415	19689	47		
+all_profiles	cohort_count	PRJEB51898	19689	44		
+all_profiles	cohort_count	PRJNA815812	19689	43		
+all_profiles	cohort_count	PRJNA971360	19689	37		
+all_profiles	cohort_count	PRJEB43447	19689	36		
+all_profiles	cohort_count	PRJNA612083	19689	35		
+all_profiles	cohort_count	PRJEB45093	19689	29		
+all_profiles	cohort_count	PRJNA275349	19689	28		
+all_profiles	cohort_count	PRJNA701480	19689	25		
+all_profiles	cohort_count	PRJNA707585	19689	24		
+all_profiles	cohort_count	PRJNA352475	19689	19		
+all_profiles	cohort_count	PRJNA838641	19689	17		
+all_profiles	cohort_count	PRJEB34744	19689	15		
+all_profiles	cohort_count	PRJNA379120	19689	11		
+all_profiles	cohort_count	PRJNA826539	19689	10		
+all_profiles	cohort_count	PRJNA1288683	19689	10		
+all_profiles	cohort_count	PRJNA718445	19689	7		
+projection_envelope	Shannon_natural_log	q25	5793	0.032080600861060043		
+projection_envelope	Shannon_natural_log	median	5793	0.3288593142471359		
+projection_envelope	Shannon_natural_log	q75	5793	0.7461800145323233		
+projection_envelope	dominance	q25	5793	0.669874		
+projection_envelope	dominance	median	5793	0.9216489999999996		
+projection_envelope	dominance	q75	5793	0.995464		
+projection_envelope	original_Hellinger_k30	q25	5793	0.03236085521617044		
+projection_envelope	original_Hellinger_k30	median	5793	0.06990780176061773		
+projection_envelope	original_Hellinger_k30	q75	5793	0.20907621786149724		
+projection_envelope	dominant_count	s__Lactobacillus_crispatus	5793	2203		
+projection_envelope	dominant_count	s__Lactobacillus_iners	5793	2168		
+projection_envelope	dominant_count	s__Bifidobacterium_swidsinskii	5793	716		
+projection_envelope	dominant_count	s__Bifidobacterium_vaginale	5793	337		
+projection_envelope	dominant_count	s__Bifidobacterium_leopoldii	5793	285		
+projection_envelope	dominant_count	s__Fannyhessea_vaginae	5793	43		
+projection_envelope	dominant_count	s__Bifidobacterium_piotii	5793	8		
+projection_envelope	dominant_count	s__Lactobacillus_gasseri	5793	8		
+projection_envelope	top_mean_composition	s__Lactobacillus_crispatus	5793	0.36905312772746784	3474	
+projection_envelope	top_mean_composition	s__Lactobacillus_iners	5793	0.3682734688452709	3943	
+projection_envelope	top_mean_composition	s__Bifidobacterium_swidsinskii	5793	0.09253677219828149	1744	
+projection_envelope	top_mean_composition	s__Bifidobacterium_vaginale	5793	0.0539152725067255	2013	
+projection_envelope	top_mean_composition	s__Bifidobacterium_leopoldii	5793	0.04057943793346449	1224	
+projection_envelope	top_mean_composition	s__Fannyhessea_vaginae	5793	0.021909750723769553	1540	
+projection_envelope	top_mean_composition	s__Megasphaera_lornae	5793	0.004832852534976573	707	
+projection_envelope	top_mean_composition	s__Bifidobacterium_piotii	5793	0.003942613547127146	647	
+projection_envelope	top_mean_composition	s__Lactobacillus_gasseri	5793	0.003573982752735119	768	
+projection_envelope	top_mean_composition	s__Bifidobacterium_sp947252975	5793	0.0034342890692920045	600	
+projection_envelope	cohort_count	inhouse_China	5793	3463		
+projection_envelope	cohort_count	PRJEB74625	5793	382		
+projection_envelope	cohort_count	PRJEB37731	5793	339		
+projection_envelope	cohort_count	PRJNA1219227	5793	304		
+projection_envelope	cohort_count	PRJEB59811	5793	192		
+projection_envelope	cohort_count	CNP0006125	5793	105		
+projection_envelope	cohort_count	VIRGO	5793	82		
+projection_envelope	cohort_count	PRJNA762089	5793	81		
+projection_envelope	cohort_count	PRJNA706070	5793	75		
+projection_envelope	cohort_count	PRJEB72778	5793	65		
+projection_envelope	cohort_count	PRJEB64671	5793	60		
+projection_envelope	cohort_count	PRJEB72779	5793	55		
+projection_envelope	cohort_count	PRJNA1179925	5793	52		
+projection_envelope	cohort_count	PRJNA639592	5793	43		
+projection_envelope	cohort_count	PRJNA1077994	5793	42		
+projection_envelope	cohort_count	PRJNA797778	5793	40		
+projection_envelope	cohort_count	PRJNA1127777	5793	35		
+projection_envelope	cohort_count	PRJNA1086504	5793	31		
+projection_envelope	cohort_count	PRJNA695070	5793	30		
+projection_envelope	cohort_count	PRJCA031189	5793	27		
+projection_envelope	cohort_count	PRJEB34536	5793	26		
+projection_envelope	cohort_count	PRJNA1224438	5793	25		
+projection_envelope	cohort_count	PRJNA288562	5793	21		
+projection_envelope	cohort_count	PRJEB45093	5793	20		
+projection_envelope	cohort_count	PRJNA876771	5793	19		
+projection_envelope	cohort_count	PRJNA1274191	5793	19		
+projection_envelope	cohort_count	PRJEB34085	5793	19		
+projection_envelope	cohort_count	PRJEB51898	5793	17		
+projection_envelope	cohort_count	PRJNA612083	5793	15		
+projection_envelope	cohort_count	PRJNA798061	5793	15		
+projection_envelope	cohort_count	PRJNA208535	5793	14		
+projection_envelope	cohort_count	PRJEB43447	5793	11		
+projection_envelope	cohort_count	PRJNA1133690	5793	11		
+projection_envelope	cohort_count	CNP0004711	5793	9		
+projection_envelope	cohort_count	PRJNA815812	5793	9		
+projection_envelope	cohort_count	PRJNA576566	5793	5		
+projection_envelope	cohort_count	PRJNA779415	5793	5		
+projection_envelope	cohort_count	PRJNA275349	5793	5		
+projection_envelope	cohort_count	PRJNA352475	5793	5		
+envelope_below_80pct_dominance	Shannon_natural_log	q25	2105	0.7068946002104708		
+envelope_below_80pct_dominance	Shannon_natural_log	median	2105	0.9193589260524778		
+envelope_below_80pct_dominance	Shannon_natural_log	q75	2105	1.415487357818931		
+envelope_below_80pct_dominance	dominance	q25	2105	0.5097229999999999		
+envelope_below_80pct_dominance	dominance	median	2105	0.5967664032335968		
+envelope_below_80pct_dominance	dominance	q75	2105	0.693515		
+envelope_below_80pct_dominance	original_Hellinger_k30	q25	2105	0.08739038319203978		
+envelope_below_80pct_dominance	original_Hellinger_k30	median	2105	0.2644893785838565		
+envelope_below_80pct_dominance	original_Hellinger_k30	q75	2105	0.3448080550893081		
+envelope_below_80pct_dominance	dominant_count	s__Lactobacillus_iners	2105	546		
+envelope_below_80pct_dominance	dominant_count	s__Lactobacillus_crispatus	2105	499		
+envelope_below_80pct_dominance	dominant_count	s__Bifidobacterium_swidsinskii	2105	489		
+envelope_below_80pct_dominance	dominant_count	s__Bifidobacterium_vaginale	2105	299		
+envelope_below_80pct_dominance	dominant_count	s__Bifidobacterium_leopoldii	2105	188		
+envelope_below_80pct_dominance	dominant_count	s__Fannyhessea_vaginae	2105	43		
+envelope_below_80pct_dominance	dominant_count	s__Bifidobacterium_piotii	2105	8		
+envelope_below_80pct_dominance	dominant_count	s__Lactobacillus_gasseri	2105	8		
+envelope_below_80pct_dominance	top_mean_composition	s__Lactobacillus_iners	2105	0.24927975083939677	1563	
+envelope_below_80pct_dominance	top_mean_composition	s__Lactobacillus_crispatus	2105	0.22452928365569352	1203	
+envelope_below_80pct_dominance	top_mean_composition	s__Bifidobacterium_swidsinskii	2105	0.15017883099594592	853	
+envelope_below_80pct_dominance	top_mean_composition	s__Bifidobacterium_vaginale	2105	0.12674879479115772	1222	
+envelope_below_80pct_dominance	top_mean_composition	s__Bifidobacterium_leopoldii	2105	0.065277005708722	578	
+envelope_below_80pct_dominance	top_mean_composition	s__Fannyhessea_vaginae	2105	0.056873408744386456	1046	
+envelope_below_80pct_dominance	top_mean_composition	s__Megasphaera_lornae	2105	0.012896888830084703	602	
+envelope_below_80pct_dominance	top_mean_composition	s__Bifidobacterium_piotii	2105	0.009582593889633246	364	
+envelope_below_80pct_dominance	top_mean_composition	s__Bifidobacterium_sp947252975	2105	0.008307100326825733	387	
+envelope_below_80pct_dominance	top_mean_composition	s__Lactobacillus_gasseri	2105	0.007541973483209939	331	
+envelope_below_80pct_dominance	cohort_count	inhouse_China	2105	968		
+envelope_below_80pct_dominance	cohort_count	PRJNA1219227	2105	252		
+envelope_below_80pct_dominance	cohort_count	PRJEB37731	2105	160		
+envelope_below_80pct_dominance	cohort_count	PRJEB74625	2105	158		
+envelope_below_80pct_dominance	cohort_count	PRJEB59811	2105	54		
+envelope_below_80pct_dominance	cohort_count	VIRGO	2105	46		
+envelope_below_80pct_dominance	cohort_count	PRJEB72778	2105	34		
+envelope_below_80pct_dominance	cohort_count	CNP0006125	2105	34		
+envelope_below_80pct_dominance	cohort_count	PRJNA706070	2105	33		
+envelope_below_80pct_dominance	cohort_count	PRJEB64671	2105	31		
+envelope_below_80pct_dominance	cohort_count	PRJNA762089	2105	30		
+envelope_below_80pct_dominance	cohort_count	PRJNA1077994	2105	28		
+envelope_below_80pct_dominance	cohort_count	PRJNA1179925	2105	28		
+envelope_below_80pct_dominance	cohort_count	PRJNA1086504	2105	28		
+envelope_below_80pct_dominance	cohort_count	PRJEB72779	2105	24		
+envelope_below_80pct_dominance	cohort_count	PRJNA797778	2105	24		
+envelope_below_80pct_dominance	cohort_count	PRJNA798061	2105	15		
+envelope_below_80pct_dominance	cohort_count	PRJNA1274191	2105	15		
+envelope_below_80pct_dominance	cohort_count	PRJNA639592	2105	15		
+envelope_below_80pct_dominance	cohort_count	PRJCA031189	2105	12		
+envelope_below_80pct_dominance	cohort_count	PRJNA1127777	2105	11		
+envelope_below_80pct_dominance	cohort_count	PRJNA208535	2105	10		
+envelope_below_80pct_dominance	cohort_count	PRJEB34085	2105	10		
+envelope_below_80pct_dominance	cohort_count	PRJNA695070	2105	9		
+envelope_below_80pct_dominance	cohort_count	PRJNA1224438	2105	8		
+envelope_below_80pct_dominance	cohort_count	PRJNA876771	2105	8		
+envelope_below_80pct_dominance	cohort_count	CNP0004711	2105	7		
+envelope_below_80pct_dominance	cohort_count	PRJEB51898	2105	7		
+envelope_below_80pct_dominance	cohort_count	PRJNA1133690	2105	7		
+envelope_below_80pct_dominance	cohort_count	PRJNA288562	2105	5		
+envelope_below_80pct_dominance	cohort_count	PRJEB43447	2105	5		
+inside_envelope	Shannon_natural_log	q25	13896	0.12027863238424961		
+inside_envelope	Shannon_natural_log	median	13896	0.5371197951031039		
+inside_envelope	Shannon_natural_log	q75	13896	1.1771339275729331		
+inside_envelope	dominance	q25	13896	0.5491748381064119		
+inside_envelope	dominance	median	13896	0.8564815		
+inside_envelope	dominance	q75	13896	0.9799354949842451		
+inside_envelope	original_Hellinger_k30	q25	13896	0.06357294513845267		
+inside_envelope	original_Hellinger_k30	median	13896	0.15605679029452718		
+inside_envelope	original_Hellinger_k30	q75	13896	0.4249460516024573		
+inside_envelope	dominant_count	s__Lactobacillus_crispatus	13896	4957		
+inside_envelope	dominant_count	s__Lactobacillus_iners	13896	3674		
+inside_envelope	dominant_count	s__Bifidobacterium_swidsinskii	13896	525		
+inside_envelope	dominant_count	s__Bifidobacterium_vaginale	13896	467		
+inside_envelope	dominant_count	s__Bifidobacterium_sp947252975	13896	323		
+inside_envelope	dominant_count	s__Lactobacillus_gasseri	13896	296		
+inside_envelope	dominant_count	s__Lactobacillus_jensenii	13896	276		
+inside_envelope	dominant_count	s__Lachnocurva_vaginae	13896	214		
+inside_envelope	top_mean_composition	s__Lactobacillus_crispatus	13896	0.3376617283058889	8379	
+inside_envelope	top_mean_composition	s__Lactobacillus_iners	13896	0.2433601128277372	10248	
+inside_envelope	top_mean_composition	s__Bifidobacterium_vaginale	13896	0.03397263465656392	4997	
+inside_envelope	top_mean_composition	s__Lactobacillus_jensenii	13896	0.02714317514082363	3669	
+inside_envelope	top_mean_composition	s__Bifidobacterium_swidsinskii	13896	0.023227291368035096	2790	
+inside_envelope	top_mean_composition	s__Lactobacillus_gasseri	13896	0.0220217738472451	2634	
+inside_envelope	top_mean_composition	s__Bifidobacterium_sp947252975	13896	0.021282539485429765	2361	
+inside_envelope	top_mean_composition	s__Fannyhessea_vaginae	13896	0.020170998034026538	4123	
+inside_envelope	top_mean_composition	s__Lactobacillus_mulieris	13896	0.016032304953585704	2109	
+inside_envelope	top_mean_composition	s__Bifidobacterium_piotii	13896	0.01212831737797319	2149	
+inside_envelope	cohort_count	inhouse_China	13896	6553		
+inside_envelope	cohort_count	PRJEB37731	13896	977		
+inside_envelope	cohort_count	PRJEB74625	13896	890		
+inside_envelope	cohort_count	PRJEB59811	13896	526		
+inside_envelope	cohort_count	PRJNA706070	13896	501		
+inside_envelope	cohort_count	VIRGO	13896	472		
+inside_envelope	cohort_count	PRJNA1219227	13896	394		
+inside_envelope	cohort_count	PRJNA1179925	13896	383		
+inside_envelope	cohort_count	CNP0006125	13896	365		
+inside_envelope	cohort_count	PRJNA797778	13896	322		
+inside_envelope	cohort_count	PRJEB64671	13896	290		
+inside_envelope	cohort_count	PRJNA762089	13896	201		
+inside_envelope	cohort_count	PRJNA1224438	13896	186		
+inside_envelope	cohort_count	PRJNA639592	13896	153		
+inside_envelope	cohort_count	PRJNA208535	13896	150		
+inside_envelope	cohort_count	CNP0004711	13896	132		
+inside_envelope	cohort_count	PRJEB72779	13896	122		
+inside_envelope	cohort_count	PRJEB72778	13896	112		
+inside_envelope	cohort_count	PRJCA031189	13896	93		
+inside_envelope	cohort_count	PRJNA1077994	13896	82		
+inside_envelope	cohort_count	PRJNA288562	13896	80		
+inside_envelope	cohort_count	PRJNA1133690	13896	78		
+inside_envelope	cohort_count	PRJNA1086504	13896	76		
+inside_envelope	cohort_count	PRJEB34536	13896	63		
+inside_envelope	cohort_count	PRJNA798061	13896	63		
+inside_envelope	cohort_count	PRJNA695070	13896	62		
+inside_envelope	cohort_count	PRJNA576566	13896	61		
+inside_envelope	cohort_count	PRJNA1127777	13896	60		
+inside_envelope	cohort_count	PRJNA876771	13896	53		
+inside_envelope	cohort_count	PRJNA779415	13896	42		
+inside_envelope	cohort_count	PRJNA815812	13896	34		
+inside_envelope	cohort_count	PRJNA971360	13896	34		
+inside_envelope	cohort_count	PRJEB34085	13896	32		
+inside_envelope	cohort_count	PRJNA1274191	13896	29		
+inside_envelope	cohort_count	PRJEB51898	13896	27		
+inside_envelope	cohort_count	PRJEB43447	13896	25		
+inside_envelope	cohort_count	PRJNA707585	13896	23		
+inside_envelope	cohort_count	PRJNA275349	13896	23		
+inside_envelope	cohort_count	PRJNA701480	13896	21		
+inside_envelope	cohort_count	PRJNA612083	13896	20		
+inside_envelope	cohort_count	PRJEB34744	13896	14		
+inside_envelope	cohort_count	PRJNA838641	13896	14		
+inside_envelope	cohort_count	PRJNA352475	13896	14		
+inside_envelope	cohort_count	PRJNA379120	13896	10		
+inside_envelope	cohort_count	PRJEB45093	13896	9		
+inside_envelope	cohort_count	PRJNA826539	13896	7		
+inside_envelope	cohort_count	PRJNA1288683	13896	7		
+inside_envelope	cohort_count	PRJNA718445	13896	6		
+end_s__Bifidobacterium_leopoldii	Shannon_natural_log	q25	97	0.06937688284595282		
+end_s__Bifidobacterium_leopoldii	Shannon_natural_log	median	97	0.2630112772236741		
+end_s__Bifidobacterium_leopoldii	Shannon_natural_log	q75	97	0.46437660503838585		
+end_s__Bifidobacterium_leopoldii	dominance	q25	97	0.86022		
+end_s__Bifidobacterium_leopoldii	dominance	median	97	0.9405609999999999		
+end_s__Bifidobacterium_leopoldii	dominance	q75	97	0.9905950094049906		
+end_s__Bifidobacterium_leopoldii	original_Hellinger_k30	q25	97	0.10361482010421103		
+end_s__Bifidobacterium_leopoldii	original_Hellinger_k30	median	97	0.18432985593788795		
+end_s__Bifidobacterium_leopoldii	original_Hellinger_k30	q75	97	0.2710664235599444		
+end_s__Bifidobacterium_leopoldii	dominant_count	s__Bifidobacterium_leopoldii	97	97		
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Bifidobacterium_leopoldii	97	0.9269124080574209	97	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Lactobacillus_gasseri	97	0.011873782690036345	17	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Fannyhessea_vaginae	97	0.010255992679696008	33	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Bifidobacterium_vaginale	97	0.008747364092746967	25	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Lactobacillus_paragasseri	97	0.005807783981548065	8	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Bifidobacterium_piotii	97	0.005421442328362131	12	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Lactobacillus_iners	97	0.005294825128557849	21	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Lactobacillus_mulieris	97	0.00419974250090809	7	
+end_s__Bifidobacterium_leopoldii	top_mean_composition	s__Lactobacillus_crispatus	97	0.004195463799928801	29	
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Lactobacillus_gasseri	97	0.17525773195876287	17	0.011873782690036345
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Fannyhessea_vaginae	97	0.3402061855670103	33	0.010255992679696008
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Bifidobacterium_vaginale	97	0.25773195876288657	25	0.008747364092746967
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Lactobacillus_paragasseri	97	0.08247422680412371	8	0.005807783981548065
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Bifidobacterium_piotii	97	0.12371134020618557	12	0.005421442328362131
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Lactobacillus_iners	97	0.21649484536082475	21	0.005294825128557849
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Lactobacillus_mulieris	97	0.07216494845360824	7	0.00419974250090809
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Lactobacillus_crispatus	97	0.29896907216494845	29	0.004195463799928801
+end_s__Bifidobacterium_leopoldii	cooccurring_species	s__Bifidobacterium_sp947252975	97	0.07216494845360824	7	0.0024782555969934676
+end_s__Bifidobacterium_leopoldii	cohort_count	inhouse_China	97	61		
+end_s__Bifidobacterium_leopoldii	cohort_count	PRJNA1219227	97	9		
+end_s__Bifidobacterium_leopoldii	cohort_count	PRJEB74625	97	7		
+end_s__Bifidobacterium_leopoldii	cohort_count	PRJEB59811	97	5		
+end_s__Bifidobacterium_swidsinskii	Shannon_natural_log	q25	227	0.11844006576335475		
+end_s__Bifidobacterium_swidsinskii	Shannon_natural_log	median	227	0.2703006697179365		
+end_s__Bifidobacterium_swidsinskii	Shannon_natural_log	q75	227	0.484802353461657		
+end_s__Bifidobacterium_swidsinskii	dominance	q25	227	0.878058682307697		
+end_s__Bifidobacterium_swidsinskii	dominance	median	227	0.9371160000000001		
+end_s__Bifidobacterium_swidsinskii	dominance	q75	227	0.9788789888349888		
+end_s__Bifidobacterium_swidsinskii	original_Hellinger_k30	q25	227	0.10546357545280943		
+end_s__Bifidobacterium_swidsinskii	original_Hellinger_k30	median	227	0.16724295522938304		
+end_s__Bifidobacterium_swidsinskii	original_Hellinger_k30	q75	227	0.22044267891984554		
+end_s__Bifidobacterium_swidsinskii	dominant_count	s__Bifidobacterium_swidsinskii	227	227		
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Bifidobacterium_swidsinskii	227	0.9257303613595015	227	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Bifidobacterium_vaginale	227	0.012332216282647551	65	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Fannyhessea_vaginae	227	0.01222964818231711	91	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Aerococcus_christensenii	227	0.006858108784349154	75	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Lactobacillus_iners	227	0.005958523522498185	59	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Lactobacillus_crispatus	227	0.005240373872098671	64	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Lactobacillus_paragasseri	227	0.003933560104942117	26	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Bifidobacterium_sp947252975	227	0.00367928798503214	23	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Prevotella_bivia	227	0.0020111029102680236	57	
+end_s__Bifidobacterium_swidsinskii	top_mean_composition	s__Ureaplasma_parvum	227	0.0018512467646263678	52	
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Bifidobacterium_vaginale	227	0.28634361233480177	65	0.012332216282647551
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Fannyhessea_vaginae	227	0.4008810572687225	91	0.01222964818231711
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Aerococcus_christensenii	227	0.3303964757709251	75	0.006858108784349154
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Lactobacillus_iners	227	0.2599118942731278	59	0.005958523522498185
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Lactobacillus_crispatus	227	0.28193832599118945	64	0.005240373872098671
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Lactobacillus_paragasseri	227	0.1145374449339207	26	0.003933560104942117
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Bifidobacterium_sp947252975	227	0.1013215859030837	23	0.00367928798503214
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Prevotella_bivia	227	0.2511013215859031	57	0.0020111029102680236
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Ureaplasma_parvum	227	0.2290748898678414	52	0.0018512467646263678
+end_s__Bifidobacterium_swidsinskii	cooccurring_species	s__Megasphaera_lornae	227	0.06607929515418502	15	0.0016785488824347114
+end_s__Bifidobacterium_swidsinskii	cohort_count	inhouse_China	227	82		
+end_s__Bifidobacterium_swidsinskii	cohort_count	PRJEB37731	227	37		
+end_s__Bifidobacterium_swidsinskii	cohort_count	PRJEB74625	227	30		
+end_s__Bifidobacterium_swidsinskii	cohort_count	PRJNA1219227	227	26		
+end_s__Bifidobacterium_swidsinskii	cohort_count	PRJEB59811	227	8		
+end_s__Bifidobacterium_swidsinskii	cohort_count	CNP0006125	227	7		
+end_s__Bifidobacterium_vaginale	Shannon_natural_log	q25	38	0.3778170476702818		
+end_s__Bifidobacterium_vaginale	Shannon_natural_log	median	38	0.45912922869527967		
+end_s__Bifidobacterium_vaginale	Shannon_natural_log	q75	38	0.5628046201973536		
+end_s__Bifidobacterium_vaginale	dominance	q25	38	0.8417699999999999		
+end_s__Bifidobacterium_vaginale	dominance	median	38	0.8688421305937387		
+end_s__Bifidobacterium_vaginale	dominance	q75	38	0.9097074358884358		
+end_s__Bifidobacterium_vaginale	original_Hellinger_k30	q25	38	0.17378326864938118		
+end_s__Bifidobacterium_vaginale	original_Hellinger_k30	median	38	0.19365368150248136		
+end_s__Bifidobacterium_vaginale	original_Hellinger_k30	q75	38	0.24295272822671812		
+end_s__Bifidobacterium_vaginale	dominant_count	s__Bifidobacterium_vaginale	38	38		
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Bifidobacterium_vaginale	38	0.8723150626152707	38	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Fannyhessea_vaginae	38	0.0527137892365517	26	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Lactobacillus_crispatus	38	0.029977467011884213	13	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Lactobacillus_gasseri	38	0.0057139211608159485	7	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Aerococcus_christensenii	38	0.004771972123133139	8	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Ureaplasma_parvum	38	0.0031109739984234563	15	
+end_s__Bifidobacterium_vaginale	top_mean_composition	s__Lactobacillus_paragasseri	38	0.0028080768898200823	6	
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Fannyhessea_vaginae	38	0.6842105263157895	26	0.0527137892365517
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Lactobacillus_crispatus	38	0.34210526315789475	13	0.029977467011884213
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Lactobacillus_gasseri	38	0.18421052631578946	7	0.0057139211608159485
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Aerococcus_christensenii	38	0.21052631578947367	8	0.004771972123133139
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Ureaplasma_parvum	38	0.39473684210526316	15	0.0031109739984234563
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Lactobacillus_paragasseri	38	0.15789473684210525	6	0.0028080768898200823
+end_s__Bifidobacterium_vaginale	cooccurring_species	s__Prevotella_bivia	38	0.21052631578947367	8	0.0012512375429220123
+end_s__Bifidobacterium_vaginale	cohort_count	inhouse_China	38	18		
+end_s__Bifidobacterium_vaginale	cohort_count	PRJEB74625	38	5		
+end_s__Lactobacillus_crispatus	Shannon_natural_log	q25	1704	0.006538243400331614		
+end_s__Lactobacillus_crispatus	Shannon_natural_log	median	1704	0.09011027446807357		
+end_s__Lactobacillus_crispatus	Shannon_natural_log	q75	1704	0.2619812890397687		
+end_s__Lactobacillus_crispatus	dominance	q25	1704	0.9416640000000001		
+end_s__Lactobacillus_crispatus	dominance	median	1704	0.984835		
+end_s__Lactobacillus_crispatus	dominance	q75	1704	0.9992279994172494		
+end_s__Lactobacillus_crispatus	original_Hellinger_k30	q25	1704	0.012631954685924037		
+end_s__Lactobacillus_crispatus	original_Hellinger_k30	median	1704	0.03949755763841445		
+end_s__Lactobacillus_crispatus	original_Hellinger_k30	q75	1704	0.06904278971830147		
+end_s__Lactobacillus_crispatus	dominant_count	s__Lactobacillus_crispatus	1704	1704		
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Lactobacillus_crispatus	1704	0.9604922574490866	1704	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Lactobacillus_iners	1704	0.023190559420615403	678	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Bifidobacterium_swidsinskii	1704	0.0026794117358816504	349	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Bifidobacterium_vaginale	1704	0.002185520491933497	304	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Bifidobacterium_leopoldii	1704	0.002101653821620757	258	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Lactobacillus_jensenii	1704	0.0014018491806012871	350	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Limosilactobacillus_portuensis	1704	0.0012968485947380157	572	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Lactobacillus_gasseri	1704	0.0012337881348445162	263	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Ureaplasma_parvum	1704	0.0007656332547769065	463	
+end_s__Lactobacillus_crispatus	top_mean_composition	s__Lactobacillus_mulieris	1704	0.0006181738323413882	130	
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Lactobacillus_iners	1704	0.397887323943662	678	0.023190559420615403
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Bifidobacterium_swidsinskii	1704	0.20481220657276994	349	0.0026794117358816504
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Bifidobacterium_vaginale	1704	0.1784037558685446	304	0.002185520491933497
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Bifidobacterium_leopoldii	1704	0.15140845070422534	258	0.002101653821620757
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Lactobacillus_jensenii	1704	0.20539906103286384	350	0.0014018491806012871
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Limosilactobacillus_portuensis	1704	0.33568075117370894	572	0.0012968485947380157
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Lactobacillus_gasseri	1704	0.15434272300469484	263	0.0012337881348445162
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Ureaplasma_parvum	1704	0.2717136150234742	463	0.0007656332547769065
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Lactobacillus_mulieris	1704	0.07629107981220658	130	0.0006181738323413882
+end_s__Lactobacillus_crispatus	cooccurring_species	s__Bifidobacterium_piotii	1704	0.058098591549295774	99	0.0004860441150989604
+end_s__Lactobacillus_crispatus	cohort_count	inhouse_China	1704	1145		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB74625	1704	129		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB37731	1704	106		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB59811	1704	77		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB64671	1704	23		
+end_s__Lactobacillus_crispatus	cohort_count	CNP0006125	1704	19		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB72779	1704	16		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA288562	1704	15		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB34536	1704	14		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB45093	1704	14		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA1219227	1704	14		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA639592	1704	14		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA1224438	1704	12		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB72778	1704	9		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA1127777	1704	9		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA762089	1704	8		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA695070	1704	8		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA706070	1704	7		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA1077994	1704	7		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA612083	1704	6		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA797778	1704	6		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB43447	1704	5		
+end_s__Lactobacillus_crispatus	cohort_count	PRJNA1179925	1704	5		
+end_s__Lactobacillus_crispatus	cohort_count	PRJEB34085	1704	5		
+end_s__Lactobacillus_iners	Shannon_natural_log	q25	1622	0.0		
+end_s__Lactobacillus_iners	Shannon_natural_log	median	1622	0.04668250879487737		
+end_s__Lactobacillus_iners	Shannon_natural_log	q75	1622	0.20434119297929193		
+end_s__Lactobacillus_iners	dominance	q25	1622	0.9601787798844701		
+end_s__Lactobacillus_iners	dominance	median	1622	0.992949507050493		
+end_s__Lactobacillus_iners	dominance	q75	1622	1.0		
+end_s__Lactobacillus_iners	original_Hellinger_k30	q25	1622	0.0		
+end_s__Lactobacillus_iners	original_Hellinger_k30	median	1622	0.03739043506004472		
+end_s__Lactobacillus_iners	original_Hellinger_k30	q75	1622	0.07311450804883864		
+end_s__Lactobacillus_iners	dominant_count	s__Lactobacillus_iners	1622	1622		
+end_s__Lactobacillus_iners	top_mean_composition	s__Lactobacillus_iners	1622	0.966270920699088	1622	
+end_s__Lactobacillus_iners	top_mean_composition	s__Lactobacillus_crispatus	1622	0.01595323768972289	461	
+end_s__Lactobacillus_iners	top_mean_composition	s__Bifidobacterium_swidsinskii	1622	0.0030927012982557424	308	
+end_s__Lactobacillus_iners	top_mean_composition	s__Bifidobacterium_vaginale	1622	0.0030856682400009204	359	
+end_s__Lactobacillus_iners	top_mean_composition	s__Bifidobacterium_leopoldii	1622	0.002386199217480927	280	
+end_s__Lactobacillus_iners	top_mean_composition	s__Ureaplasma_parvum	1622	0.001398884112314671	608	
+end_s__Lactobacillus_iners	top_mean_composition	s__Lactobacillus_jensenii	1622	0.0008000005798680939	181	
+end_s__Lactobacillus_iners	top_mean_composition	s__Bifidobacterium_piotii	1622	0.0006563841564566508	158	
+end_s__Lactobacillus_iners	top_mean_composition	s__Lactobacillus_gasseri	1622	0.0006115487977779683	125	
+end_s__Lactobacillus_iners	top_mean_composition	s__Bifidobacterium_sp947252975	1622	0.0005923707169823868	105	
+end_s__Lactobacillus_iners	cooccurring_species	s__Lactobacillus_crispatus	1622	0.2842170160295931	461	0.01595323768972289
+end_s__Lactobacillus_iners	cooccurring_species	s__Bifidobacterium_swidsinskii	1622	0.18988902589395806	308	0.0030927012982557424
+end_s__Lactobacillus_iners	cooccurring_species	s__Bifidobacterium_vaginale	1622	0.22133168927250307	359	0.0030856682400009204
+end_s__Lactobacillus_iners	cooccurring_species	s__Bifidobacterium_leopoldii	1622	0.17262638717632553	280	0.002386199217480927
+end_s__Lactobacillus_iners	cooccurring_species	s__Ureaplasma_parvum	1622	0.374845869297164	608	0.001398884112314671
+end_s__Lactobacillus_iners	cooccurring_species	s__Lactobacillus_jensenii	1622	0.11159062885326756	181	0.0008000005798680939
+end_s__Lactobacillus_iners	cooccurring_species	s__Bifidobacterium_piotii	1622	0.09741060419235512	158	0.0006563841564566508
+end_s__Lactobacillus_iners	cooccurring_species	s__Lactobacillus_gasseri	1622	0.07706535141800247	125	0.0006115487977779683
+end_s__Lactobacillus_iners	cooccurring_species	s__Bifidobacterium_sp947252975	1622	0.06473489519112208	105	0.0005923707169823868
+end_s__Lactobacillus_iners	cooccurring_species	s__Limosilactobacillus_portuensis	1622	0.08323057953144267	135	0.0005470849971502506
+end_s__Lactobacillus_iners	cohort_count	inhouse_China	1622	1189		
+end_s__Lactobacillus_iners	cohort_count	PRJEB74625	1622	53		
+end_s__Lactobacillus_iners	cohort_count	PRJEB59811	1622	46		
+end_s__Lactobacillus_iners	cohort_count	CNP0006125	1622	41		
+end_s__Lactobacillus_iners	cohort_count	PRJNA762089	1622	38		
+end_s__Lactobacillus_iners	cohort_count	PRJNA706070	1622	34		
+end_s__Lactobacillus_iners	cohort_count	PRJEB37731	1622	32		
+end_s__Lactobacillus_iners	cohort_count	VIRGO	1622	29		
+end_s__Lactobacillus_iners	cohort_count	PRJEB72778	1622	16		
+end_s__Lactobacillus_iners	cohort_count	PRJNA1179925	1622	15		
+end_s__Lactobacillus_iners	cohort_count	PRJNA695070	1622	13		
+end_s__Lactobacillus_iners	cohort_count	PRJNA1127777	1622	13		
+end_s__Lactobacillus_iners	cohort_count	PRJNA639592	1622	11		
+end_s__Lactobacillus_iners	cohort_count	PRJEB72779	1622	10		
+end_s__Lactobacillus_iners	cohort_count	PRJEB34536	1622	10		
+end_s__Lactobacillus_iners	cohort_count	PRJNA797778	1622	10		
+end_s__Lactobacillus_iners	cohort_count	PRJNA876771	1622	8		
+end_s__Lactobacillus_iners	cohort_count	PRJCA031189	1622	8		
+end_s__Lactobacillus_iners	cohort_count	PRJNA1077994	1622	7		
+end_s__Lactobacillus_iners	cohort_count	PRJNA815812	1622	5		
+all_profiles	cohort_count	Pooled counts below five	19689	5		
+projection_envelope	cohort_count	Pooled counts below five	5793	20		
+envelope_below_80pct_dominance	cohort_count	Pooled counts below five	2105	29		
+inside_envelope	cohort_count	Pooled counts below five	13896	5		
+end_s__Bifidobacterium_leopoldii	cohort_count	Pooled counts below five	97	15		
+end_s__Bifidobacterium_swidsinskii	cohort_count	Pooled counts below five	227	37		
+end_s__Bifidobacterium_vaginale	cohort_count	Pooled counts below five	38	15		
+end_s__Lactobacillus_crispatus	cohort_count	Pooled counts below five	1704	31		
+end_s__Lactobacillus_iners	cohort_count	Pooled counts below five	1622	34		

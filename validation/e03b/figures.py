@@ -21,7 +21,7 @@ def save(fig, path):
 
 
 def densities(axes, density, out):
-    fig = plt.figure(figsize=(14, 4.25), layout="constrained")
+    fig = plt.figure(figsize=(16, 4.8), layout="constrained")
     ax = fig.add_subplot(131)
     hexes = ax.hexbin(axes[:, 0], axes[:, 1], gridsize=46, mincnt=1, bins="log", cmap="viridis")
     fig.colorbar(hexes, ax=ax, label="Profiles per bin")
@@ -32,8 +32,13 @@ def densities(axes, density, out):
         values = np.log10(density[name]) if name.startswith("grid") else density[name][:, 1]
         artist = ax.scatter(*axes.T, c=values, s=2, alpha=.7, cmap="viridis" if name.startswith("grid") else "magma",
                             depthshade=False, linewidths=0)
-        fig.colorbar(artist, ax=ax, shrink=.66, label="Log10 projected density" if name.startswith("grid") else "Hellinger distance")
-        ax.set(title=title, xlabel="PC1", ylabel="PC2", zlabel="PC3")
+        fig.colorbar(artist, ax=ax, shrink=.66, pad=.12,
+                     label="Log10 projected density" if name.startswith("grid") else "Hellinger distance")
+        ax.set_title(title, pad=10)
+        ax.set_xlabel("PC1", labelpad=9)
+        ax.set_ylabel("PC2", labelpad=11)
+        ax.set_zlabel("PC3", labelpad=8)
+        ax.tick_params(labelsize=8, pad=1)
     save(fig, out / "density.png")
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), layout="constrained")
     for j, (k, ax) in enumerate(zip((10, 30, 50), axes, strict=True)):
