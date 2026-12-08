@@ -1,6 +1,6 @@
 # VMEL — development instructions for coding agents
 
-Read README and all docs/ protocol files before work. Implement one experiment issue at a time and respect its prerequisite gates.
+Read README and all docs/ protocol files before work. Use separate branches for each experiment and respect prerequisite gates. E01 and E02 may proceed in parallel under the signed-off v0.2 protocol.
 
 - The science contract separates assignment ambiguity, ecological deviation, clinical health, temporal stability and measurement reliability.
 - Do not hardcode K=3, LC/Li/Gardnerella endpoints, healthy CSTs, universal disease thresholds, or obligatory Li transitions.

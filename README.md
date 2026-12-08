@@ -21,13 +21,14 @@ VMEL is an independent research project. PIFM-based functional analysis is a lat
 
 ## Documentation and roadmap
 
+- [Signed-off v0.2 protocol](docs/PROTOCOL_V0.2.md)
 - [Scientific framework](docs/SCIENTIFIC_FRAMEWORK.md)
 - [Mathematical definitions and candidate metrics](docs/MATHEMATICAL_DEFINITIONS.md)
 - [Data and reproducibility contract](docs/DATA_CONTRACT.md)
 - [Experiment roadmap](docs/EXPERIMENT_ROADMAP.md)
 - [Agent development instructions](AGENTS.md)
 
-The initial scientific protocol is v0.1 (proposed for review). No ecological or clinical claims have yet been validated in this repository. Code implementation follows the experiment issues and their acceptance criteria.
+The owner signed off protocol v0.2 for species-level development on 2026-12-08. No ecological or clinical claims have yet been validated in this repository. Code implementation follows the experiment issues and their acceptance criteria.
 
 ## Primary inspiration
 
