@@ -30,6 +30,7 @@ VMEL is an independent research project. PIFM-based functional analysis is a lat
 - [E03-B global ecological landscape design](docs/E03B_GLOBAL_DESIGN.md)
 - [E03-B global ecological landscape scientific review](docs/GLOBAL_LANDSCAPE_REPORT.md)
 - [E03 model comparison baseline](docs/E03_DEVELOPMENT_BASELINE.md)
+- [E03-C model comparison methods](docs/E03C_METHODS.md)
 - [Agent development instructions](AGENTS.md)
 
 The owner signed off protocol v0.2 for species-level development on 2026-12-08. No ecological or clinical claims have yet been validated in this repository. Code implementation follows the experiment issues and their acceptance criteria.
