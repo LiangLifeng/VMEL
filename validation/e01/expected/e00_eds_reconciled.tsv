@@ -1,0 +1,24 @@
+R	R version 4.5.3 (2026-03-11)
+matrix dimensions	1087	16772
+metadata dimensions	16772	40
+unique keys and exact order	TRUE	TRUE	TRUE
+complete matrix rows, rows retained by FKM script	1087	1022
+column sums	1	1
+column sums without -1	0.5295034079844	1
+-1 fraction range and number exceeding 0.10	0	0.4704965920156	740
+membership sums and maximum strength check	1	1	0
+paired EDS observations	16772
+residual columns	maximum absolute error	RMSE
+one global scaling	0.248662356613	0.1315697498939
+min-max independently within each group	0.248662356613	0.07062415649973
+reciprocal alternative	0.3590079106854	0.1629683933554
+training z range	-2.520326704573	3.275799115525
+group z vs archived prob_scaled	1.33226762955e-15	1.933512285717e-16
+group z plus reversed global min-max	3.330669073875e-16	6.695868478168e-17
+              n            mean               sd
+Prevotella 2872 0.6909669131680 0.13502344792961
+Firmicutes 8265 0.5219407038940 0.08740459992151
+Bact_Phoc  5635 0.5465823036926 0.08223721507408
+RIFSYS rows and winning class agreement	185	185
+RIFSYS strength sums, predicted EDS range	0.9617286026478	1.066281497478	0.4127443737643	0.9592445167128
+RIFSYS fixed calibration	4.970473876931e-08	4.416778230901e-08

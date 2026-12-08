@@ -1,0 +1,2 @@
+whole_matrix_n	feature_n	fit_n	held_n	k_selected	n_iterations	training_objective	upstream_to_own_membership_error	replay_objective_error	train_independent_max_abs_error	holdout_independent_max_abs_error	holdout_row_sum_abs_error	holdout_eds_outside_training_range
+16772	1022	320	64	6	444	5.97313050049833	4.44089209850063e-16	5.32907051820075e-15	2.22044604925031e-16	1.66533453693773e-16	2.22044604925031e-16	0

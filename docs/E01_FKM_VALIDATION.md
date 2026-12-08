@@ -42,3 +42,7 @@ The pilot product is bounded to the documented small fits. Direct fixed-center p
 | EDS reconciliation | Re-ran the previously published E00 archive audit with its original inputs and held-out RIFSYS witness. Both assertions passed under R 4.5.3. |
 
 The numerical and behavioral gates passed on Slurm with the candidate source at `c2f76e705888ae9b37358f22abe82c706aeb7f8f`. The replay used two allocated CPU cores, a 4 GiB allocation and one BLAS thread. Compute ran on the `gpu` partition as a CPU job. Program elapsed time was 12.55 seconds, maximum RSS 587,232 KiB and exit code 0. The subsequent documentation commit records that evidence without changing the tested computation.
+
+## Public aggregate evidence
+
+The [manifest](../validation/e01/manifest.json) records environments, source commits, seed and output checksums. The [aggregate tables](../validation/e01/expected/) retain all synthetic cases, the distinct zero-distance policies, the bounded Keller grid/replay and the disagreement with archived K=3 strengths. The stage review accepted the E01 numerical scope. Full historical FKM refitting remains outside the next VMEL development stage.

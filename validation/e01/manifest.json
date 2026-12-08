@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "issue": 2,
+  "protocol_base": "31c216108f64d9347c83385a3474fc41aa324166",
+  "verified_compute_commit": "c2f76e705888ae9b37358f22abe82c706aeb7f8f",
+  "runtime": {
+    "R": "4.5.3",
+    "fclust": "2.1.3",
+    "Rcpp": "1.1.1-1.1",
+    "RcppArmadillo": "15.2.6-1",
+    "MASS": "7.3-65"
+  },
+  "seed": 3347,
+  "acceptance": {
+    "synthetic_cases": 30,
+    "row_sum_tolerance": 1e-08,
+    "membership_tolerance": 1e-06,
+    "engineering_result": "PASS",
+    "historical_full_fit": "not_verified"
+  },
+  "published_reference": {
+    "enterotypes_commit": "460130766b5f385ab6777555a2e0a2600cab0c8e",
+    "fclust_commit": "88b266de2c0d1c273023af18c259912c959781ec"
+  },
+  "expected_sha256": {
+    "e00_eds_reconciled.tsv": "e7f26f310535782c57ab91a5e56dc45b374f59311d6a99e063e05bfeb5726dd2",
+    "keller_bounded_replay.tsv": "cedd7ba8b347c71d8e68709efb149c09f5836532a0b5fbf966eba42e38ae16aa",
+    "keller_grid.tsv": "b7c4476ba810cc1af45b815b67d40151c821c3a87f12c949091504bea736227e",
+    "keller_k3_archived_comparison.tsv": "4ad0f9db41cf0f2feb45911099865cd2e94d582125940f43d0ca146e1020afb9",
+    "synthetic_grid.tsv": "326ee5475c9683fa74647297f2c73d81e345747ad55e2858adf9d2e80af6cc9c",
+    "zero_policy.tsv": "48c31319f263b36b98bcd2e4cd5a6f351bb406b1e801a5efce26a8c2fb4ae7ae"
+  }
+}
