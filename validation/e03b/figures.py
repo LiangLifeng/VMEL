@@ -37,7 +37,7 @@ def densities(axes, density, out):
         ax.set_title(title, pad=10)
         ax.set_xlabel("PC1", labelpad=9)
         ax.set_ylabel("PC2", labelpad=11)
-        ax.set_zlabel("PC3", labelpad=8)
+        ax.text2D(.94, .85, "PC3", ha="right", va="bottom", transform=ax.transAxes)
         ax.tick_params(labelsize=8, pad=1)
     save(fig, out / "density.png")
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), layout="constrained")
