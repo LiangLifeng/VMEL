@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "issue": 3,
+  "protocol_base": "31c216108f64d9347c83385a3474fc41aa324166",
+  "verified_compute_commit": "e1917d7f5afaed38204c23b516e4d351eb005526",
+  "verified_render_commit": "109d802f0e11938e602f29f066dbb6009a2231a6",
+  "runtime": {
+    "Python": "3.14.3",
+    "NumPy": "2.4.2",
+    "SciPy": "1.18.0",
+    "Matplotlib": "3.10.8"
+  },
+  "seed": 20261208,
+  "public_metadata": {
+    "project": "PRJEB37731",
+    "ena_snapshot_sha256": "7934544ce7163ec6ab59b17d730f2e951d6408c853fb234e61cf1811df28d66a",
+    "specimen_paper_doi": "10.1186/s40168-024-01870-5"
+  },
+  "acceptance": {
+    "scope": "single-cohort development pilot",
+    "training_subjects": 40,
+    "held_out_subjects": 9,
+    "subject_overlap": 0,
+    "external_cohort": "not_evaluated",
+    "cone_hypothesis": "not_evaluated"
+  },
+  "expected_sha256": {
+    "dominance_cst_counts.json": "556a3e3698de017f6217f8f06e50975d2aa995ad0c6703789e91e48894e837a7",
+    "mimens_admission.json": "081517af6e7fedc3906e32d724e047bed28f0ad62dc3cbf1b8a0d15ae8429b5c",
+    "mimens_pcoa_aggregate.json": "3c3a2817a65c370e25a10bb657adc91106deb8a9e5b3b8adb357784139cdc4f5",
+    "named_species_comparison.json": "d6d9bb6973860d43b380be83dfbd1ae410fe2061ebbbddd3f62666b1abccf4fc"
+  }
+}

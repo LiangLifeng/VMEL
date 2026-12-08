@@ -1,0 +1,53 @@
+{
+  "dominance_top8": [
+    [
+      "s__Lactobacillus_crispatus",
+      238
+    ],
+    [
+      "s__Lactobacillus_iners",
+      116
+    ],
+    [
+      "s__Bifidobacterium_swidsinskii",
+      51
+    ],
+    [
+      "s__Bifidobacterium_leopoldii",
+      12
+    ],
+    [
+      "s__Bifidobacterium_vaginale",
+      11
+    ],
+    [
+      "s__Prevotella_bivia",
+      10
+    ],
+    [
+      "s__Bifidobacterium_vaginale_H",
+      9
+    ],
+    [
+      "s__Prevotella_amnii",
+      7
+    ]
+  ],
+  "dominant_levels": 20,
+  "existing_nmf_cst_levels": {
+    "Component_2": 227,
+    "Component_3": 120,
+    "Component_1": 126,
+    "Unknown": 7
+  },
+  "min_max_visits_per_subject": {
+    "training": [
+      3,
+      10
+    ],
+    "holdout": [
+      10,
+      11
+    ]
+  }
+}

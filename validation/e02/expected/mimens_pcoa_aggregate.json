@@ -1,0 +1,117 @@
+{
+  "profile": {
+    "samples": 19866,
+    "features": 2102,
+    "named_species_features": 1988,
+    "positive_cells": 277978,
+    "zero_filled_cells": 41480354,
+    "prefill_missing_cells": 1861959,
+    "prefill_invalid_cells": 0,
+    "invalid_sample_profiles": 0,
+    "prefill_invalid_samples": 0,
+    "source_disagreement_samples": 0,
+    "zero_mass_samples": 0,
+    "positive_complete_samples": 19866,
+    "profile_mass_quantiles": [
+      99.99910000000004,
+      99.99999999999999,
+      100.0,
+      100.00000000000001,
+      100.00100000000003
+    ],
+    "non_named_species_profile_mass_fraction_quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "zero_fill_semantics": "source missing and explicit zero counted separately; assessability not established by fill"
+  },
+  "metadata": {
+    "profile_only": 18699,
+    "metadata_only": 0,
+    "joined": 1167,
+    "eligible_metadata": 1167
+  },
+  "admitted_after_profile_and_metadata_qc": 1167,
+  "design": {
+    "seed": 20261208,
+    "train_limit": 384,
+    "test_limit": 96
+  },
+  "ordination_status": "development_pilot_subject_holdout",
+  "training_samples": 384,
+  "heldout_samples": 96,
+  "species": 2102,
+  "heldout_role": "internal_subject_holdout",
+  "geometry": {
+    "euclidean": {
+      "eigenvalue_absolute_tolerance": 8.378290912065433e-09,
+      "positive_rank": 289,
+      "negative_rank": 0,
+      "first_three_positive_inertia": [
+        0.6537689569875816,
+        0.17603820844430926,
+        0.039536728660664454
+      ],
+      "negative_absolute_inertia_fraction": -0.0,
+      "training_projection_max_abs_error": 1.0547118733938987e-15
+    },
+    "hellinger": {
+      "eigenvalue_absolute_tolerance": 4.41280015683674e-09,
+      "positive_rank": 323,
+      "negative_rank": 0,
+      "first_three_positive_inertia": [
+        0.4244435386800164,
+        0.1900364513563143,
+        0.07100855827608948
+      ],
+      "negative_absolute_inertia_fraction": -0.0,
+      "training_projection_max_abs_error": 4.9960036108132044e-15
+    },
+    "sqrt_jsd": {
+      "eigenvalue_absolute_tolerance": 4.55301689563542e-09,
+      "positive_rank": 379,
+      "negative_rank": 0,
+      "first_three_positive_inertia": [
+        0.41737919997219464,
+        0.18280288237789952,
+        0.06511101454293991
+      ],
+      "negative_absolute_inertia_fraction": -0.0,
+      "training_projection_max_abs_error": 3.0531133177191805e-15
+    },
+    "jsd": {
+      "eigenvalue_absolute_tolerance": 4.729956774246123e-09,
+      "positive_rank": 133,
+      "negative_rank": 246,
+      "first_three_positive_inertia": [
+        0.447777286075518,
+        0.22730884684193436,
+        0.07735637078989638
+      ],
+      "negative_absolute_inertia_fraction": 0.1345973810264572,
+      "training_projection_max_abs_error": 1.4155343563970746e-15
+    }
+  },
+  "training_subjects": 40,
+  "heldout_subjects": 9,
+  "external_cohort_status": "not_evaluated",
+  "analysis_feature_rule": "fixed named species and stable numeric SGB labels",
+  "unnamed_sgb_features_retained": 114,
+  "excluded_non_species_feature_count": 0,
+  "species_with_nonzero_training_mass": 663,
+  "retained_profile_mass_quantiles": [
+    99.99939999999998,
+    99.99990000000001,
+    100.0,
+    100.00009999999999,
+    100.00040000000001
+  ],
+  "embedding_distance_spearman": {
+    "euclidean__hellinger": 0.8902775422908453,
+    "euclidean__sqrt_jsd": 0.904606315899523,
+    "hellinger__sqrt_jsd": 0.9962462861986091
+  }
+}
