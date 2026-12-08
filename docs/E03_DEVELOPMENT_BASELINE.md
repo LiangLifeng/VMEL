@@ -2,6 +2,8 @@
 
 This baseline combines the [signed v0.2 protocol](PROTOCOL_V0.2.md), [E01 numerical validation](E01_FKM_VALIDATION.md) and [E02 MiMens pilot](E02_LANDSCAPE_VALIDATION.md) for [Issue #4](https://github.com/LiangLifeng/VMEL/issues/4). The stage review accepted E01 numerical validation and the E02 single-cohort trial. The source and aggregate results are available for review. The baseline sets the next experiment's scope.
 
+E03 begins with [landscape construction and scale validation](E03_LANDSCAPE.md). The six comparison arms below are E03-C.
+
 | Input | Published commit |
 |---|---|
 | v0.2 protocol | `31c216108f64d9347c83385a3474fc41aa324166` |

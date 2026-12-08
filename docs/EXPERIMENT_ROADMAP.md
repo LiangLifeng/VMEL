@@ -7,7 +7,9 @@ Each experiment is an independent GitHub Issue with inputs, outputs, prerequisit
 | E00 | P0 | Review/freeze theory, literature, data and math contracts | None |
 | E01 | P0 | Reproduce source FKM methodology, validate implementation | E00 |
 | E02 | P0 | Audit species data and construct ecological landscape | E00 |
-| E03 | P0 | Compare direct FKM, NMF, PAM, CST, NMF+FKM | E01,E02 |
+| E03-A | P0 | Audit and construct the large-scale species-level landscape | E01,E02 |
+| E03-B | P0 | Evaluate geometry and continuity across nested sample sizes | E03-A |
+| E03-C | P0 | Compare direct FKM, NMF, PAM, CST, and NMF+FKM | E03-B |
 | E04 | P0 | Test state number, cross-cohort robustness and compositional nulls | E03 |
 | E05 | P1 | Assignment ambiguity (EAS) | E04 |
 | E06 | P1 | Absolute ecological deviation (EDvS) | E04 |
