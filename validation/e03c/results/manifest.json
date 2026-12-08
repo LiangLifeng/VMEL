@@ -1,0 +1,39 @@
+{
+  "kind": "aggregate_only",
+  "analysis_source_commit": "024de959dfaba42e55b36512977f146fd7efe48c",
+  "delivery_source_commit": "7f16651dd437057de936be7a77e2ef786b44217d",
+  "files": {
+    "diagnostics.json": {
+      "bytes": 2817,
+      "sha256": "dd88fc3143c75f8d1fd19cb61a1d27bd9fa9421cbfcc1d75a881972241b01dd7"
+    },
+    "draw_summary.tsv": {
+      "bytes": 1180,
+      "sha256": "7a2f518b1f5a05f2195bb74fd766042fa5976063ef0cf1822fd222176376c4e9"
+    },
+    "figure_selections.json": {
+      "bytes": 5190,
+      "sha256": "6f9bcd64bcc708413f207af1d23e1a1ab97600db639e3afa5fc834c1866bb4b2"
+    },
+    "model_comparison.tsv": {
+      "bytes": 726945,
+      "sha256": "7e8ab101f6f490579e50cb354580e0fdc2464c760c8fb36523140bd6f6389d35"
+    },
+    "pam_approximation.tsv": {
+      "bytes": 6411,
+      "sha256": "48b23f4c019401dad54bc9eaf858d45661daf38e7f70ac2bf62163c156a6ad73"
+    },
+    "reconstruction_summary.tsv": {
+      "bytes": 1357149,
+      "sha256": "e007d89a7519a24bb14816dc47d89c83772b3a5508b4c96d3cbdccb12e991f9e"
+    },
+    "split_summary.tsv": {
+      "bytes": 289,
+      "sha256": "c2506ab4a95e0243d0f5613c9022fc8efd4e7910afdadbce603e9fa47a14eb5b"
+    },
+    "stability_summary.tsv": {
+      "bytes": 477256,
+      "sha256": "41404eae7a8e22ce57c0f5e7a9a58d26b1b834291cb1f22f26375283be150311"
+    }
+  }
+}

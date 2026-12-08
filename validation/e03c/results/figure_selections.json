@@ -1,0 +1,248 @@
+{
+  "profiles": 19689,
+  "reference": "E03-B Hellinger PC1–PC3",
+  "interactive_precision": "uint16 fractions in [0,1]",
+  "illustrative_static_dimension": 5,
+  "selected_starts": [
+    {
+      "fit_id": "raw_fkm_01_2p0_1031",
+      "family": "raw_fkm",
+      "dimension": 1,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "single_center"
+    },
+    {
+      "fit_id": "raw_fkm_02_2p0_2053",
+      "family": "raw_fkm",
+      "dimension": 2,
+      "m": 2.0,
+      "seed": 2053,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_03_2p0_1031",
+      "family": "raw_fkm",
+      "dimension": 3,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_04_2p0_1031",
+      "family": "raw_fkm",
+      "dimension": 4,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_05_2p0_3079",
+      "family": "raw_fkm",
+      "dimension": 5,
+      "m": 2.0,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_06_2p0_4099",
+      "family": "raw_fkm",
+      "dimension": 6,
+      "m": 2.0,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_07_2p0_3079",
+      "family": "raw_fkm",
+      "dimension": 7,
+      "m": 2.0,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_08_2p0_3079",
+      "family": "raw_fkm",
+      "dimension": 8,
+      "m": 2.0,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_09_2p0_3079",
+      "family": "raw_fkm",
+      "dimension": 9,
+      "m": 2.0,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "raw_fkm_10_2p0_4099",
+      "family": "raw_fkm",
+      "dimension": 10,
+      "m": 2.0,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_01_2p0_1031",
+      "family": "hellinger_fkm",
+      "dimension": 1,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "single_center"
+    },
+    {
+      "fit_id": "hellinger_fkm_02_2p0_1031",
+      "family": "hellinger_fkm",
+      "dimension": 2,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_03_2p0_2053",
+      "family": "hellinger_fkm",
+      "dimension": 3,
+      "m": 2.0,
+      "seed": 2053,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_04_2p0_3079",
+      "family": "hellinger_fkm",
+      "dimension": 4,
+      "m": 2.0,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_05_2p0_4099",
+      "family": "hellinger_fkm",
+      "dimension": 5,
+      "m": 2.0,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_06_2p0_5107",
+      "family": "hellinger_fkm",
+      "dimension": 6,
+      "m": 2.0,
+      "seed": 5107,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_07_2p0_1031",
+      "family": "hellinger_fkm",
+      "dimension": 7,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_08_2p0_4099",
+      "family": "hellinger_fkm",
+      "dimension": 8,
+      "m": 2.0,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_09_2p0_1031",
+      "family": "hellinger_fkm",
+      "dimension": 9,
+      "m": 2.0,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "hellinger_fkm_10_2p0_4099",
+      "family": "hellinger_fkm",
+      "dimension": 10,
+      "m": 2.0,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_01_na_1031",
+      "family": "nmf",
+      "dimension": 1,
+      "m": null,
+      "seed": 1031,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_02_na_2053",
+      "family": "nmf",
+      "dimension": 2,
+      "m": null,
+      "seed": 2053,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_03_na_4099",
+      "family": "nmf",
+      "dimension": 3,
+      "m": null,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_04_na_4099",
+      "family": "nmf",
+      "dimension": 4,
+      "m": null,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_05_na_4099",
+      "family": "nmf",
+      "dimension": 5,
+      "m": null,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_06_na_2053",
+      "family": "nmf",
+      "dimension": 6,
+      "m": null,
+      "seed": 2053,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_07_na_4099",
+      "family": "nmf",
+      "dimension": 7,
+      "m": null,
+      "seed": 4099,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_08_na_5107",
+      "family": "nmf",
+      "dimension": 8,
+      "m": null,
+      "seed": 5107,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_09_na_3079",
+      "family": "nmf",
+      "dimension": 9,
+      "m": null,
+      "seed": 3079,
+      "status": "converged"
+    },
+    {
+      "fit_id": "nmf_10_na_3079",
+      "family": "nmf",
+      "dimension": 10,
+      "m": null,
+      "seed": 3079,
+      "status": "converged"
+    }
+  ]
+}

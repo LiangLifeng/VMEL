@@ -1,0 +1,134 @@
+{
+  "n": 19689,
+  "p": 2102,
+  "primary_grid": 350,
+  "nested_grid": 500,
+  "pam_grid": 50,
+  "cohort_holdouts": 1089,
+  "E03B_plot_coordinates": "identical",
+  "historical_matched_n": 18689,
+  "historical_unknown_n": 1000,
+  "status_by_family_scope": [
+    {
+      "family": "hellinger_fkm",
+      "scope": "cohort_holdout",
+      "status": "converged",
+      "n": 405
+    },
+    {
+      "family": "hellinger_fkm",
+      "scope": "cohort_holdout",
+      "status": "single_center",
+      "n": 45
+    },
+    {
+      "family": "hellinger_fkm",
+      "scope": "global_description",
+      "status": "converged",
+      "n": 135
+    },
+    {
+      "family": "hellinger_fkm",
+      "scope": "global_description",
+      "status": "single_center",
+      "n": 15
+    },
+    {
+      "family": "historical_nmf_cst",
+      "scope": "observed_labels",
+      "status": "observed",
+      "n": 1
+    },
+    {
+      "family": "nmf",
+      "scope": "cohort_holdout",
+      "status": "converged",
+      "n": 125
+    },
+    {
+      "family": "nmf",
+      "scope": "cohort_holdout",
+      "status": "iteration_limit",
+      "n": 25
+    },
+    {
+      "family": "nmf",
+      "scope": "global_description",
+      "status": "converged",
+      "n": 41
+    },
+    {
+      "family": "nmf",
+      "scope": "global_description",
+      "status": "iteration_limit",
+      "n": 9
+    },
+    {
+      "family": "nmf_fkm",
+      "scope": "cohort_holdout",
+      "status": "converged",
+      "n": 27
+    },
+    {
+      "family": "nmf_fkm",
+      "scope": "global_description",
+      "status": "converged",
+      "n": 450
+    },
+    {
+      "family": "nmf_fkm",
+      "scope": "global_description",
+      "status": "single_center",
+      "n": 50
+    },
+    {
+      "family": "pam_sqrt_jsd",
+      "scope": "cohort_holdout",
+      "status": "converged",
+      "n": 12
+    },
+    {
+      "family": "pam_sqrt_jsd",
+      "scope": "global_description",
+      "status": "converged",
+      "n": 50
+    },
+    {
+      "family": "raw_fkm",
+      "scope": "cohort_holdout",
+      "status": "converged",
+      "n": 405
+    },
+    {
+      "family": "raw_fkm",
+      "scope": "cohort_holdout",
+      "status": "single_center",
+      "n": 45
+    },
+    {
+      "family": "raw_fkm",
+      "scope": "global_description",
+      "status": "converged",
+      "n": 135
+    },
+    {
+      "family": "raw_fkm",
+      "scope": "global_description",
+      "status": "single_center",
+      "n": 15
+    }
+  ],
+  "model_rows": 1990,
+  "reconstruction_rows": 3398,
+  "stability_rows": 1864,
+  "primary_simplex_unverified_rows": 0,
+  "heldout_simplex_unverified_rows": 0,
+  "NMF_max_reconstruction_rescale_error": 2.220446049250313e-16,
+  "software": {
+    "numpy": "2.4.2",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.10.8",
+    "plotly": "6.7.0"
+  }
+}

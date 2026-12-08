@@ -1,0 +1,4 @@
+cohort	train_n	test_n	related_n	overlapping_verified_subjects	overlapping_registered_biosamples	test_with_known_subject	test_distinct_known_subjects	exact_composition_in_training
+PRJEB37731	18373	1316	0	0	0	1167	49	49
+PRJEB74625	18417	1272	0	0	0	0	0	40
+PRJNA1219227	18991	698	0	0	0	0	0	20
