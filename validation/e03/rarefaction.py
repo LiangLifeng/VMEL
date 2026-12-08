@@ -135,14 +135,27 @@ def occupancy(points, training, indices, previous):
                   "largest_voxel_rows": max(counts.values(), default=0)}
 
 
-def pairwise_gradients(closed, names, records, levels, aliases=()):
+def read_crosswalk(path, names):
+    treated = {}
+    if path:
+        with path.open(newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                key, lineage = row["feature_id"], row["lineage"]
+                if key in treated or key not in names or lineage not in ("Gardnerella", "Other_Bifidobacterium") or not row["source"]:
+                    raise ValueError("invalid, duplicate or unmatched Gardnerella crosswalk row")
+                treated[key] = lineage
+    return treated
+
+
+def pairwise_gradients(closed, names, records, levels, crosswalk=None):
+    crosswalk = crosswalk or {}
     groups = {
         "Lc": [i for i, name in enumerate(names) if re.match(r"^s__Lactobacillus_crispatus(?:$|[_ ])", name)],
         "Li": [i for i, name in enumerate(names) if re.match(r"^s__Lactobacillus_iners(?:$|[_ ])", name)],
         "Gardnerella": [i for i, name in enumerate(names)
-                        if name in aliases or re.search(r"^s__Gardnerella[_ ]|(?:^|_)g_Gardnerella_", name)],
+                        if crosswalk.get(name) == "Gardnerella" or re.search(r"^s__Gardnerella[_ ]|(?:^|_)g_Gardnerella_", name)],
     }
-    unresolved = [i for i, name in enumerate(names) if i not in groups["Gardnerella"] and
+    unresolved = [i for i, name in enumerate(names) if name not in crosswalk and
                   re.search(r"^s__Bifidobacterium_(?:sp\d+|vaginale(?:_[A-Z])?)$|(?:^|_)g_Bifidobacterium_", name)]
     totals = {k: closed[:, cols].sum(axis=1) for k, cols in groups.items()}
     results = []
@@ -168,6 +181,7 @@ def pairwise_gradients(closed, names, records, levels, aliases=()):
                                 "total_rows": len(indices), "bins_in_right_fraction_order": bins})
     unresolved_mass = closed[np.ix_(levels["all"], unresolved)].sum(axis=1)
     return {"features": {k: [names[i] for i in cols] for k, cols in groups.items()},
+            "verified_other_bifidobacterium_labels": [name for name, lineage in crosswalk.items() if lineage == "Other_Bifidobacterium"],
             "unresolved_bifidobacterium_lineage_labels": [names[i] for i in unresolved],
             "unresolved_profile_mass_quantiles": np.quantile(unresolved_mass, (0.5, 0.95, 1)).tolist(),
             "diagnostics": results}
@@ -187,14 +201,7 @@ def run(args):
     if not historical or not historical.keys() <= admitted.keys():
         raise ValueError("historical reference rows are missing from admission")
     records = [admitted[key] for key in selected]
-    aliases = set()
-    if args.gardnerella_crosswalk:
-        with args.gardnerella_crosswalk.open(newline="") as stream:
-            for row in csv.DictReader(stream, delimiter="\t"):
-                key = row["feature_id"]
-                if key in aliases or key not in names or row["lineage"] != "Gardnerella" or not row["source"]:
-                    raise ValueError("invalid, duplicate or unmatched Gardnerella crosswalk row")
-                aliases.add(key)
+    crosswalk = read_crosswalk(args.gardnerella_crosswalk, names)
     roles = defaultdict(set)
     specimens = set()
     for row in records:
@@ -374,7 +381,7 @@ def run(args):
                                  for key in ("nmf_cst", "clinical_phenotype")},
               "historical_e02_rows": len(historical), "qc_and_load_seconds": qc_elapsed,
               "methods": results, "geometry_agreement": geometry_agreement,
-              "gradients": pairwise_gradients(closed, names, records, levels, aliases),
+              "gradients": pairwise_gradients(closed, names, records, levels, crosswalk),
               "elapsed_seconds": monotonic() - start}
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
 
