@@ -35,7 +35,10 @@ def bounds(xy):
 
 def draw_png(path, method, xy, fields, color_by, groups, ranges, sizes, rank):
     categories = np.array(groups[color_by])
-    counts = Counter(categories)
+    frame = rank >= 0
+    overlay = ~frame if color_by in ("cohort_id", "clinical_phenotype") else np.zeros(len(rank), dtype=bool)
+    frame_count = int(frame.sum())
+    counts = Counter(categories[frame | overlay])
     common = [key for key, _ in counts.most_common(8) if key != "Unknown"]
     display = np.array([key if key in common or key == "Unknown" else "Other" for key in categories])
     palette = {key: PALETTE[i] for i, key in enumerate(common)}
@@ -44,20 +47,24 @@ def draw_png(path, method, xy, fields, color_by, groups, ranges, sizes, rank):
     fig, axes = plt.subplots(2, 3, figsize=(14.0, 9.1), subplot_kw={"projection": "3d"})
     fig.patch.set_facecolor("#fafaf7")
     fig.text(0.055, 0.954, "Ecological landscape rarefaction", fontsize=25, color="#163a39", fontweight="bold")
-    fig.text(0.055, 0.918, f"{TITLES[method]}  /  {COLOR_BY[color_by]}  /  Frozen development reference",
+    overlay_label = f"  /  Projected comparison n = {overlay.sum():,}" if overlay.any() else ""
+    fig.text(0.055, 0.918, f"{TITLES[method]}  /  {COLOR_BY[color_by]}  /  Frozen reference{overlay_label}",
              fontsize=12, color="#485550")
     for ax, size in zip(axes.ravel(), sizes, strict=True):
         ax.set_facecolor("#fafaf7")
-        title = f"N = {size:,}" if size != "all" else f"All audited eligible · {len(xy):,}"
+        title = f"N = {size:,}" if size != "all" else f"All landscape profiles · {frame_count:,}"
         ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color="#163a39")
-        if size != "all" and size > len(xy):
+        if size != "all" and size > frame_count:
             ax.set_axis_off()
             ax.text2D(0.16, 0.47, "Above the audited sample count", transform=ax.transAxes, color="#65716d")
             continue
-        selected = np.ones(len(xy), dtype=bool) if size == "all" else rank < size
+        selected = frame if size == "all" else frame & (rank < size)
         for key in names:
             x, y, z = xy[selected & (display == key)].T
             ax.scatter(x, y, z, color=palette[key], s=7, linewidths=0, alpha=0.67, depthshade=False, rasterized=True)
+            if overlay.any():
+                x, y, z = xy[overlay & (display == key)].T
+                ax.scatter(x, y, z, color=palette[key], s=8, marker="+", alpha=0.45, depthshade=False, rasterized=True)
         ax.set(xlim=ranges[0], ylim=ranges[1], zlim=ranges[2], xlabel=fields[0], ylabel=fields[1], zlabel=fields[2])
         ax.set_box_aspect(np.diff(ranges).ravel())
         ax.view_init(elev=23, azim=-63)
@@ -66,7 +73,8 @@ def draw_png(path, method, xy, fields, color_by, groups, ranges, sizes, rank):
                for key in reversed(names)]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.055), ncols=min(5, len(handles)),
                frameon=False, fontsize=9)
-    fig.text(0.055, 0.025, "Panels share one fit and axis scale. Biological interpretation uses the original compositions.",
+    footer = "Point counts are for the landscape frame. Crosses are comparators projected into the frozen reference." if overlay.any() else "Panels share one fit and axis scale. Biological interpretation uses the original compositions."
+    fig.text(0.055, 0.025, footer,
              fontsize=9, color="#485550")
     fig.subplots_adjust(left=0.035, right=0.975, top=0.88, bottom=0.16, hspace=0.16, wspace=0.04)
     fig.savefig(path, dpi=170, facecolor=fig.get_facecolor())
@@ -86,13 +94,16 @@ nav{display:flex;flex-wrap:wrap;gap:8px 20px}select{margin-left:6px;font:inherit
 </style>
 <header><h1>Ecological landscape rarefaction</h1><nav>
 <label>Distance<select id="metric"></select></label><label>Sample size<select id="size"></select></label>
-<label>Color by<select id="color"></select></label></nav><p id="note" aria-live="polite"></p></header>
+<label>Color by<select id="color"></select></label><label id="overlay-control"><input id="overlay" type="checkbox">Show projected comparison</label>
+</nav><p id="note" aria-live="polite"></p></header>
 <div id="plot" aria-label="Rotatable ecological landscape in three dimensions"></div>
 <script>""" + get_plotlyjs() + """</script>
 <script type="application/json" id="landscapes">""" + payload_json + """</script>
 <script>
 const data = JSON.parse(document.getElementById('landscapes').textContent);
 const metric = document.getElementById('metric'), size = document.getElementById('size'), color = document.getElementById('color');
+const overlay = document.getElementById('overlay');
+document.getElementById('overlay-control').hidden = !data.overlayCount;
 for (const [id, m] of Object.entries(data.methods)) metric.add(new Option(m.title, id));
 for (const n of data.sizes) size.add(new Option(n.label, n.value));
 for (const [id, f] of Object.entries(data.categories)) color.add(new Option(f.title, id));
@@ -100,8 +111,12 @@ metric.value = 'hellinger'; size.value = 'all';
 function render() {
     const method = data.methods[metric.value], field = data.categories[color.value];
     const level = data.sizes.find(x => x.value === size.value);
-    const grouped = Object.create(null);
+    const grouped = Object.create(null), projected = Object.create(null);
     for (let i = 0; i < data.rank.length; i++) {
+        if (data.rank[i] < 0) {
+            if (overlay.checked && level.count) (projected[field.groups[i]] ??= []).push(method.xyz[i]);
+            continue;
+        }
         if (data.rank[i] >= level.count) continue;
         (grouped[field.groups[i]] ??= []).push(method.xyz[i]);
     }
@@ -112,14 +127,19 @@ function render() {
             marker:{color:field.palette[name],size:3.1,opacity:.72},
             hovertemplate:'%{fullData.name}<br>%{x:.3f}, %{y:.3f}, %{z:.3f}<extra></extra>'};
     });
+    for (const [name, coords] of Object.entries(projected)) traces.push({type:'scatter3d',mode:'markers',
+        name:field.labels[name]+' · projected',x:coords.map(p=>p[0]),y:coords.map(p=>p[1]),z:coords.map(p=>p[2]),
+        marker:{color:field.palette[name],symbol:'cross',size:3.7,opacity:.55},
+        hovertemplate:'%{fullData.name}<br>%{x:.3f}, %{y:.3f}, %{z:.3f}<extra></extra>'});
+    const comparison = overlay.checked && level.count ? ` + ${data.overlayCount.toLocaleString()} projected comparison` : '';
     document.getElementById('note').textContent = level.count === 0
-        ? 'Above the audited sample count.' : `${level.count.toLocaleString()} profiles · drag to rotate · scroll to zoom`;
+        ? 'Above the audited sample count.' : `${level.count.toLocaleString()} landscape profiles${comparison} · drag to rotate · scroll to zoom`;
     const axes = [0,1,2].map(i => ({title:method.axes[i],range:method.bounds[i],autorange:false}));
     Plotly.react('plot',traces,{margin:{l:0,r:8,t:0,b:0},paper_bgcolor:'#fafaf7',uirevision:metric.value,
         scene:{xaxis:axes[0],yaxis:axes[1],zaxis:axes[2],aspectmode:'data'},legend:{x:1,y:1}},
         {responsive:true,displaylogo:false});
 }
-for (const item of [metric,size,color]) item.addEventListener('change',render);
+for (const item of [metric,size,color,overlay]) item.addEventListener('change',render);
 render();
 </script></html>
 """, encoding="utf-8")
@@ -134,11 +154,13 @@ def main():
     with (args.results / "landscape_samples.tsv").open() as stream:
         samples = list(csv.DictReader(stream, delimiter="\t"))
     rank = np.array([int(row["nested_order"]) for row in samples])
+    frame_count = int((rank >= 0).sum())
     groups = {f: [row[f] if row[f].strip().lower() not in MISSING else "Unknown" for row in samples] for f in CATEGORIES}
     sizes = (*SIZES, "all")
-    levels = [{"value": str(n), "label": f"N = {n:,}", "count": n if n <= len(samples) else 0} for n in SIZES]
-    levels.append({"value": "all", "label": f"All audited eligible · {len(samples):,}", "count": len(samples)})
-    payload = {"methods": {}, "categories": {}, "sizes": levels, "rank": rank.tolist()}
+    levels = [{"value": str(n), "label": f"N = {n:,}", "count": n if n <= frame_count else 0} for n in SIZES]
+    levels.append({"value": "all", "label": f"All landscape profiles · {frame_count:,}", "count": frame_count})
+    payload = {"methods": {}, "categories": {}, "sizes": levels, "rank": rank.tolist(),
+               "overlayCount": len(samples) - frame_count}
     for field, values in groups.items():
         keys = [x for x, _ in Counter(values).most_common()]
         palette = {key: PALETTE[i % len(PALETTE)] for i, key in enumerate(keys)}

@@ -12,6 +12,7 @@ import numpy as np
 from scipy.spatial.distance import jensenshannon
 
 from rarefaction import aligned_error, fit_pca, fit_pcoa, pair_distances, transform
+import jsd_landmarks
 
 
 class RarefactionChecks(unittest.TestCase):
@@ -27,6 +28,20 @@ class RarefactionChecks(unittest.TestCase):
                 _, project, _, _, _ = fit_pcoa(pair_distances(closed[train], closed[train], method))
                 exact = project(pair_distances(closed, closed[train], method))
                 self.assertLess(aligned_error(exact, predicted, train).max(), 1e-10)
+
+    def test_landmark_witness_and_batched_projection(self):
+        rng = np.random.default_rng(39)
+        values = rng.dirichlet(np.ones(5), size=720)
+        rows = np.arange(len(values))
+        units = [f"unit_{i//2}" for i in rows]
+        count, checks = jsd_landmarks.validate(values, rows, units, 42, 2)
+        self.assertEqual(checks["status"], "passed")
+        self.assertGreaterEqual(count, 256)
+        batch, diagnostics, references, *_ = jsd_landmarks.fit(values, rows[:600], rows, count, 2)
+        single, _, references_again, *_ = jsd_landmarks.fit(values, rows[:600], rows[-1:], count, 1)
+        self.assertEqual(diagnostics["estimator"], "landmark_pcoa")
+        np.testing.assert_array_equal(references, references_again)
+        np.testing.assert_allclose(batch[-1:], single, atol=1e-12)
 
     def test_cli_reports_nested_counts_and_rejects_overlap(self):
         with tempfile.TemporaryDirectory() as directory:
