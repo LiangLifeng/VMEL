@@ -1,0 +1,22 @@
+{
+  "landscape_commit": "100e2619574bb807ca0f156df7001fb18af47303",
+  "admitted_n": 19689,
+  "feature_n": 2102,
+  "seed": 20261208,
+  "seeds": [1031, 2053, 3079, 4099, 5107],
+  "sizes": [480, 1000, 2000, 5000, 10000],
+  "k_values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "m_values": [1.5, 2.0, 2.5],
+  "nmf_ranks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "fkm": {"max_iter": 500, "objective_tol": 1e-9, "center_tol": 1e-5},
+  "nmf": {"max_iter": 600, "tol": 0.0001},
+  "held_out_cohorts": ["PRJEB37731", "PRJEB74625", "PRJNA1219227"],
+  "sensitivity_dimensions": [2, 5, 10],
+  "sensitivity_size": 5000,
+  "sensitivity_repeats": 3,
+  "comparison_witness_n": 480,
+  "pam_pool_size": 1024,
+  "pam_witness_n": 900,
+  "pam_witness_pools": [300, 600],
+  "nested_fkm_m": 2.0
+}
