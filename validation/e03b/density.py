@@ -1,5 +1,7 @@
 """Exact blocked k-neighbor distance with multiplicities and deterministic tie accounting."""
 
+from itertools import combinations
+
 import numpy as np
 from scipy.stats import spearmanr
 
@@ -71,6 +73,19 @@ def histogram_counts(coordinates, bins):
     return counts[flat] / (len(coordinates) * volume), counts, flat
 
 
+def tail_agreement(baseline, scores):
+    dense = baseline <= np.quantile(baseline, .1)
+    sparse = baseline >= np.quantile(baseline, .9)
+    high = scores <= np.quantile(scores, .1)
+    low = scores >= np.quantile(scores, .9)
+    rank_correlation = float(spearmanr(baseline, scores).statistic) if np.ptp(baseline) and np.ptp(scores) else None
+    return dict(spearman=rank_correlation,
+                dense_overlap=int(np.count_nonzero(dense & high)),
+                sparse_overlap=int(np.count_nonzero(sparse & low)),
+                dense_denominator=int(dense.sum()), sparse_denominator=int(sparse.sum()),
+                compared_dense_count=int(high.sum()), compared_sparse_count=int(low.sum()))
+
+
 def density(x, hellinger_scores, groups, out):
     unique, inverse, counts = (groups[k] for k in ("unique", "inverse", "counts"))
     original = np.sqrt(x[unique]) / np.sqrt(2.)
@@ -101,18 +116,14 @@ def density(x, hellinger_scores, groups, out):
                           occupied_cells=int(np.count_nonzero(grid)), grid_bins_per_axis=bins))
     for j, k in enumerate(K_VALUES):
         baseline = result["hellinger_original"][:, j]
-        dense = baseline <= np.quantile(baseline, .1)
-        sparse = baseline >= np.quantile(baseline, .9)
         for name in ("projection_2d", "projection_3d", "grid_2d", "grid_3d"):
             scores = -result[name] if name.startswith("grid") else result[name][:, j]
-            high = scores <= np.quantile(scores, .1)
-            low = scores >= np.quantile(scores, .9)
             stats.append(dict(comparison="agreement_with_original", space=name, k=k, n=len(baseline),
-                              spearman=float(spearmanr(baseline, scores).statistic),
-                              dense_overlap=int(np.count_nonzero(dense & high)),
-                              sparse_overlap=int(np.count_nonzero(sparse & low)),
-                              dense_denominator=int(dense.sum()), sparse_denominator=int(sparse.sum()),
-                              projected_dense_count=int(high.sum()), projected_sparse_count=int(low.sum())))
+                              **tail_agreement(baseline, scores)))
+    for name in spaces:
+        for first, second in combinations(range(len(K_VALUES)), 2):
+            stats.append(dict(comparison="agreement_between_k", space=name, reference_k=K_VALUES[first],
+                              k=K_VALUES[second], n=len(x), **tail_agreement(result[name][:, first], result[name][:, second])))
     write_tsv(out / "density_summary.tsv", stats)
     np.savez_compressed(out / "sample_density.npz", **result)
     return result

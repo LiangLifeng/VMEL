@@ -2,6 +2,7 @@
 
 from collections import Counter
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 from scipy.special import xlogy
@@ -116,7 +117,7 @@ def characterize(config, audit, geo, output):
     x = np.load(audit / "closed.npy", mmap_mode="r")
     names = (audit / "feature_universe.txt").read_text().splitlines()
     rows = table(audit / "admitted.tsv")
-    crosswalk = read_crosswalk(config["gardnerella"], names)
+    crosswalk = read_crosswalk(Path(config["gardnerella"]), names)
     with np.load(audit / "composition_groups.npz") as groups, np.load(geo / "coordinates.npz") as coordinates:
         y = coordinates["hellinger"]
         distances = density(x, y, groups, output)

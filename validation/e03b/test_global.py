@@ -1,15 +1,17 @@
 """Numerical and identity witnesses beyond the E03-A regression."""
 
-import tempfile
+from csv import DictReader
 from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
 from scipy.spatial.distance import cdist
 
 from audit import load_matrix, registered_biosample, resolve_specimens
-from common import same_profiles
+from common import PREVIOUS, same_profiles, table
 from density import neighbours, squared_block
+from ecology import characterize, LC, LI
 from robustness import balanced_order
 
 
@@ -56,6 +58,25 @@ class GlobalChecks(unittest.TestCase):
         order = balanced_order(groups, np.random.default_rng(4))
         self.assertEqual({groups[i] for i in order[:3]}, {"a", "b", "c"})
         self.assertEqual(sorted(order), list(range(len(groups))))
+
+    def test_analysis_reads_crosswalk_from_json_path(self):
+        crosswalk = PREVIOUS / "gardnerella_gtdb_r232.tsv"
+        with crosswalk.open(newline="") as stream:
+            names = [LC, LI, *(row["feature_id"] for row in DictReader(stream, delimiter="\t"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            rng = np.random.default_rng(44)
+            closed = rng.dirichlet(np.ones(len(names)), size=68)
+            universe = np.arange(len(closed))
+            (path / "admitted.tsv").write_text("cohort\n" + "demo\n" * len(closed))
+            (path / "feature_universe.txt").write_text("\n".join(names) + "\n")
+            np.save(path / "closed.npy", closed)
+            np.savez(path / "composition_groups.npz", unique=universe, inverse=universe, counts=np.ones(len(closed), dtype=int))
+            np.savez(path / "coordinates.npz", hellinger=np.sqrt(closed[:, :3]))
+            characterize({"gardnerella": str(crosswalk)}, path, path, path)
+            density = table(path / "density_summary.tsv")
+            self.assertEqual(sum(row["comparison"] == "agreement_between_k" for row in density), 9)
+            self.assertTrue((path / "endpoint_composition.tsv").is_file())
 
 
 if __name__ == "__main__":
