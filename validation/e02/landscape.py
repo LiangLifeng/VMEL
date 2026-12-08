@@ -273,10 +273,16 @@ def plot_panels(path, coordinates, categories, label, title):
     top = [values[i] for i in np.argsort(-counts, kind="stable")[:8]]
     groups = np.asarray([x if x in top else "Other" for x in categories])
     order = list(dict.fromkeys([*top, *groups]))
-    figure = plt.figure(figsize=(14, 5), layout="constrained")
-    for index, (method, points) in enumerate(coordinates.items(), start=1):
-        axis = figure.add_subplot(1, 3, index, projection="3d")
-        axis.set_title(method)
+    figure = plt.figure(figsize=(17.5, 5.6))
+    grid = figure.add_gridspec(
+        1, 4, width_ratios=(1, 1, 1, 0.68), left=0.04, right=0.985,
+        top=0.84, bottom=0.12, wspace=0.31,
+    )
+    axis_labels = {"euclidean": "Euclidean", "hellinger": "Hellinger", "sqrt_jsd": "√JSD"}
+    for index, (method, points) in enumerate(coordinates.items()):
+        axis = figure.add_subplot(grid[0, index], projection="3d")
+        axis.set_title(axis_labels[method], pad=10)
+        axis.zaxis.labelpad = 3
         axis.set(xlabel="PCoA 1", ylabel="PCoA 2", zlabel="PCoA 3")
         padded = np.pad(points, ((0, 0), (0, 3 - points.shape[1])))
         lo, hi = padded.min(axis=0), padded.max(axis=0)
@@ -289,10 +295,13 @@ def plot_panels(path, coordinates, categories, label, title):
         for group in order:
             selected = padded[groups == group]
             axis.scatter(*selected.T, s=12, alpha=0.65, label=group.removeprefix("s__"))
-        if index == 3:
-            axis.legend(title=label, fontsize=7, loc="upper left", bbox_to_anchor=(0.95, 0.95))
-    figure.suptitle(title)
-    figure.savefig(path, dpi=150)
+    handles, labels = axis.get_legend_handles_labels()
+    legend_axis = figure.add_subplot(grid[0, 3])
+    legend_axis.set_axis_off()
+    legend_axis.legend(handles, labels, title=label.replace("_", " "), fontsize=8,
+                       loc="center left", frameon=False)
+    figure.suptitle(title, y=0.94)
+    figure.savefig(path, dpi=150, bbox_inches="tight", pad_inches=0.22)
     plt.close(figure)
 
 
