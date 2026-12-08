@@ -30,6 +30,8 @@ python -B validation/e03/render.py "$E03_RESULTS"
 
 ## E03-B and E03-C
 
+The [E03-B scope decision](E03B_GLOBAL_DESIGN.md) governs the whole-catalog landscape. E03-C remains gated on the E03-B scientific review.
+
 Record newly occupied cells of a frozen 3D reference grid, participation and cohort coverage, concentration in projected neighborhoods, original-space and projected distance agreement, and stability under independent size-specific refits. Use prespecified abundance fractions of *L. crispatus*, *L. iners* and Gardnerella for pairwise gradient witnesses in the original closed profiles, while retaining Gardnerella features as separate species in the matrix. Report counts over composition bins with independent participant and cohort denominators. Preserve empty bins and metric disagreement. Longitudinal direction, stability and causal interpretations require downstream evidence. E04 evaluates compositional nulls and cross-cohort generalization.
 
 For GTDB R232, `--gardnerella-crosswalk` accepts sourced exact identifiers from the frozen feature list. The bundled [crosswalk](../validation/e03/gardnerella_gtdb_r232.tsv) follows the historical Gardnerella lineage, including named or numbered species under GTDB *Bifidobacterium*. The HVMGC species representatives inside the GTDB R232 clade containing the literature anchors add `sp947088155`, `sp947252975` and `vaginale_J`. Representative `sp959020145` falls outside this clade. The crosswalk affects this abundance summary only. The feature columns, ordination and dominant species legends retain original GTDB names. Unresolved *Bifidobacterium* features remain individually available with their abundance coverage reported.

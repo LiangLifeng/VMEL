@@ -49,7 +49,7 @@ def fit(values, train, target, landmark_count, workers):
     return coordinates, diagnostics, references, means, loadings
 
 
-def validate(values, witness, units, seed, workers):
+def validate(values, witness, units, seed, workers, landmark_sizes=LANDMARK_SIZES):
     """Choose the smallest prespecified landmark count that matches exact geometry."""
     def rank(unit):
         return hashlib.sha256(f"{seed}\tjsd_witness\t{unit}".encode()).digest()
@@ -58,7 +58,7 @@ def validate(values, witness, units, seed, workers):
     check_units = set(unique[:max(1, len(unique) // 5)])
     heldout = np.array([units[i] in check_units for i in witness])
     train = witness[~heldout]
-    if len(train) < LANDMARK_SIZES[0] or heldout.sum() < 12:
+    if len(train) <= landmark_sizes[0] or heldout.sum() < 12:
         return None, {"status": "insufficient_witness", "training_rows": len(train), "test_rows": int(heldout.sum())}
     exact, exact_fit, *_ = fit(values, train, witness, None, workers)
     exact_distances = pdist(exact[heldout])
@@ -67,7 +67,7 @@ def validate(values, witness, units, seed, workers):
     scale = np.sqrt(np.mean(np.sum((exact[heldout] - origin) ** 2, axis=1)))
     evaluations = []
     selected = None
-    for count in LANDMARK_SIZES:
+    for count in landmark_sizes:
         if count >= len(train):
             break
         approximated, _, *_ = fit(values, train, witness, count, workers)

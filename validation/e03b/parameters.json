@@ -1,0 +1,13 @@
+{
+  "expected_candidates": 19866,
+  "expected_features": 2102,
+  "seed": 20261208,
+  "sizes": [480, 1000, 2000, 5000, 10000],
+  "repeats": 5,
+  "jsd_repeats": 3,
+  "jsd_witness": 2600,
+  "exact_jsd_limit": 1600,
+  "landmark_candidates": [256, 512, 768, 1024, 1280, 1536, 1792, 2048],
+  "sensitivity_size": 5000,
+  "country_independent_cohorts": ["PRJEB37731", "PRJEB74625", "PRJNA1219227"]
+}
