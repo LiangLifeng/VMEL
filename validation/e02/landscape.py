@@ -15,6 +15,7 @@ from scipy.stats import spearmanr
 
 METHODS = ("euclidean", "hellinger", "sqrt_jsd")
 MISSING = {"", "na", "nan", "null", "none", "not available", "-", "."}
+SGB_LABEL = re.compile(r"(?:[fg]_.+_u)?SGB_?\d+", flags=re.IGNORECASE)
 
 
 def sha256(path):
@@ -278,6 +279,13 @@ def plot_panels(path, coordinates, categories, label, title):
         axis.set_title(method)
         axis.set(xlabel="PCoA 1", ylabel="PCoA 2", zlabel="PCoA 3")
         padded = np.pad(points, ((0, 0), (0, 3 - points.shape[1])))
+        lo, hi = padded.min(axis=0), padded.max(axis=0)
+        midpoint = (lo + hi) / 2
+        halfwidth = max(float(np.max(hi - lo)) * 0.53, 1e-12)
+        axis.set(xlim=(midpoint[0] - halfwidth, midpoint[0] + halfwidth),
+                 ylim=(midpoint[1] - halfwidth, midpoint[1] + halfwidth),
+                 zlim=(midpoint[2] - halfwidth, midpoint[2] + halfwidth))
+        axis.set_box_aspect((1, 1, 1))
         for group in order:
             selected = padded[groups == group]
             axis.scatter(*selected.T, s=12, alpha=0.65, label=group.removeprefix("s__"))
@@ -327,7 +335,7 @@ def main():
         # columns to decide the analyzed feature set.
         species = np.array([
             feature.startswith("s__") and len(feature) > 3
-            or re.fullmatch(r"(?:.*_)?SGB_?\d+", feature, flags=re.IGNORECASE) is not None
+            or SGB_LABEL.fullmatch(feature) is not None
             for feature in features
         ])
         values = values[:, species]
@@ -348,7 +356,9 @@ def main():
         np.savez_compressed(args.output / "sample_coordinates.npz", **xy)
         np.savez_compressed(
             args.output / "frozen_model.npz",
-            training_profiles=closed[:len(train)], feature_ids=names, **models
+            training_profiles=closed[:len(train)], feature_ids=names,
+            metric_names=np.array(METHODS), numeric_mask=np.asarray(species),
+            source_feature_ids=np.asarray(features), **models
         )
         with (args.output / "sample_assignments.tsv").open("w", newline="") as stream:
             writer = csv.writer(stream, delimiter="\t")
@@ -365,6 +375,8 @@ def main():
             heldout_subjects=len({rows[key]["subject_id"] for key in test}),
             external_cohort_status="not_evaluated",
             analysis_feature_rule="fixed named species and stable numeric SGB labels",
+            unnamed_sgb_features_retained=sum(SGB_LABEL.fullmatch(name) is not None for name in names),
+            excluded_non_species_feature_count=len(features) - len(names),
             species_with_nonzero_training_mass=int(np.count_nonzero(closed[:len(train)].sum(axis=0))),
             retained_profile_mass_quantiles=quantiles(retained_mass),
             embedding_distance_spearman=agreement,

@@ -63,7 +63,7 @@ class OrdinationChecks(unittest.TestCase):
             abundance = root / "matrix.tsv"
             rng = np.random.default_rng(44)
             values = rng.dirichlet(np.ones(5), len(ids))
-            features = ["s__A", "s__B", "s__C", "s__D", "SGB_1"]
+            features = ["s__A", "s__B", "s__C", "s__D", "g_Streptococcus_uSGB1"]
             with abundance.open("w") as stream:
                 writer = csv.writer(stream, delimiter="\t")
                 writer.writerow(("ID", *ids))
