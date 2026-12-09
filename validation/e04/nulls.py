@@ -349,8 +349,7 @@ def chain_ensemble(x, groups, columns, arm, config, kernel, size_code):
             for state in end:
                 logs.append(dict(arm=arm, n=x.shape[0], warmup_ladder=warm, chain=chain_number,
                                  record="final_chain_state", **state))
-            logs.append(dict(arm=arm, n=x.shape[0], warmup_ladder=warm, chain=chain_number,
-                             record="constraint_check", **constraint))
+            logs.append(dict(constraint, arm=arm, warmup_ladder=warm, chain=chain_number, record="constraint_check"))
         last = warm
         measures = ("T_G", "T_L", "support_loss", "dominant_set_change", "rare_slot_change")
         checks = {}

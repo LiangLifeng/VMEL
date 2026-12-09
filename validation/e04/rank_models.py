@@ -7,7 +7,8 @@ import traceback
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
-from scipy.spatial.distance import cdist, jensenshannon
+from scipy.spatial.distance import cdist
+from scipy.special import rel_entr
 from scipy.stats import rankdata
 
 from core import HERE, THRESHOLDS, focal_abundance, read_tsv, regions, rng_for, sha256, summarize, write_tsv
@@ -163,7 +164,9 @@ def residuals(matrix, coeff, basis):
         predicted = prediction[good] / total[good, None]
         result[good,0] = np.linalg.norm(raw-predicted, axis=1)
         result[good,1] = np.linalg.norm(hellinger(raw)-hellinger(predicted), axis=1)
-        result[good,2] = jensenshannon(raw, predicted, base=2., axis=1)
+        midpoint = .5*(raw+predicted)
+        jsd = (rel_entr(raw,midpoint).sum(axis=1) + rel_entr(predicted,midpoint).sum(axis=1)) / (2*np.log(2.))
+        result[good,2] = np.sqrt(np.maximum(jsd,0.))
     return answers
 
 
@@ -206,7 +209,7 @@ def region_comparison(matrix, fits, metadata, focal, step_pairs, thresholds, arc
                            positive_gain_share=gains/gains_total if gains_total > 0. else None, **summarize(values))
 
 
-def best_fits(matrix, frozen, family, dimensions, metadata, starts, errors=None):
+def best_fits(matrix, family, dimensions, metadata, starts, errors=None):
     settings = e03_settings()
     view = hellinger(matrix) if family == "hellinger_fkm" else matrix
     selected, records = {}, []

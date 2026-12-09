@@ -7,7 +7,7 @@ import time
 import numpy as np
 from scipy import sparse
 
-from core import focal_abundance, read_tsv, rng_for, sha256, write_json, write_tsv
+from core import focal_abundance, pair_metrics, read_tsv, rng_for, sha256, write_json, write_tsv
 from geometry import fixed_geometry, independent_geometry, neighbourhood_witness, observed_geometry
 from nulls import Margins, Permutations, dirichlet
 from rank_models import FAMILIES, RANK_STEPS, alignment_rows, best_fits, fkm_pairs, observed_holdouts, observed_models, region_comparison
@@ -55,7 +55,7 @@ def matched_witness(frozen, root, n, repeat, out):
     alignments, redundancies, regional, geometry, fits = [], [], [], [], []
     # Each arm receives the same size, witness positions, fitting settings and start seeds.
     for arm, matrix in matrices.items():
-        meta = dict(scope="matched_refit", arm=arm, n=n, repeat=repeat,
+        meta = dict(scope="matched_refit", arm=arm, n=n, n_input=n, repeat=repeat,
                     globally_ineligible_rows_from_empty_null=missing_rows)
         fixed = frozen.project(matrix)[:, :3]
         geometry.extend(fixed_geometry(matrix, fixed, frozen, meta))
@@ -63,7 +63,7 @@ def matched_witness(frozen, root, n, repeat, out):
         geometry.extend(independent_geometry(matrix, witness, frozen, meta))
         for family in FAMILIES:
             settings = config["refit_ranks"] if family == "nmf" else config["refit_k"]
-            models, receipt = best_fits(matrix, frozen, family, settings, meta, config["refit_starts"], out / "fit_errors.log")
+            models, receipt = best_fits(matrix, family, settings, meta, config["refit_starts"], out / "fit_errors.log")
             fits.extend(receipt)
             if family == "nmf":
                 for one, two in (*RANK_STEPS, (3,10)):
@@ -90,7 +90,6 @@ def cohort_checks(frozen, out):
     subset = ["cohort_quota_1_5000", "one_per_exact_composition_1_5000", "pooled_scale_1_5000"]
     subset.extend(f"{method}_{rep}_49" for rep in (1,2,3)
                   for method in ("one_per_verified_subject", "verified_subject_pooled"))
-    from core import pair_metrics
     for scope_id, scope in enumerate(subset):
         ix = frozen.scopes[scope]
         test, source = frozen.x[ix], frozen.groups[ix]

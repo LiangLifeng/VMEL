@@ -9,7 +9,7 @@ import numpy as np
 from scipy import sparse
 
 from core import HERE, close_matrix, pair_metrics
-from nulls import (ExchangeSpace, Margins, Permutations, diagnose, dirichlet, fit_dirichlet, load_kernel)
+from nulls import (ExchangeSpace, Margins, Permutations, chain_ensemble, diagnose, dirichlet, fit_dirichlet, load_kernel)
 
 
 class NullTests(unittest.TestCase):
@@ -116,6 +116,16 @@ class NullTests(unittest.TestCase):
         trace[0] += 3.
         self.assertGreater(diagnose(trace)["rhat"], 1.25)
         self.assertEqual(diagnose(np.zeros((4, 24)))["status"], "undefined_or_constant_trace")
+
+    def test_chain_ensemble_records_all_constraints_on_failure(self):
+        x = sparse.csr_matrix(np.broadcast_to([.7,.3,0.,0.],(60,4)).copy())
+        options = dict(self.config,n2_warmup_sweeps=[1],n2_diagnostic_draws=8,n2_draw_spacing_sweeps=1)
+        _, _, receipts, trace, passed = chain_ensemble(
+            x,np.zeros(60,dtype=np.int32),(0,1,[2]),"N2b",options,self.kernel,60)
+        self.assertFalse(passed)
+        self.assertEqual(len(trace),32)
+        self.assertEqual(len([r for r in receipts if r["record"]=="constraint_check" and r["status"]=="pass"]),4)
+        self.assertEqual(receipts[-1]["record"],"gate")
 
 
 if __name__ == "__main__":

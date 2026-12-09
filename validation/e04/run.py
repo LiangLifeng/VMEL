@@ -1,7 +1,6 @@
 """Run frozen-input verification and size-gated composition nulls."""
 
 import argparse
-from collections import Counter
 import json
 from pathlib import Path
 import time
@@ -10,8 +9,8 @@ import numpy as np
 from scipy import sparse
 
 from core import (BINS, Frozen, HERE, focal_abundance, gradient_values, pair_metrics, rng_for, sha256,
-                  species_profile, summarize, write_json, write_tsv)
-from nulls import Margins, Permutations, chain_ensemble, dirichlet, fit_dirichlet, load_kernel
+                  species_profile, write_json, write_tsv)
+from nulls import Margins, Permutations, chain_ensemble, diagnose, dirichlet, fit_dirichlet, load_kernel
 
 ARMS = ("N0", "N1", "N2a", "N2b")
 
@@ -100,6 +99,7 @@ def null_stage(frozen, arm, n, out, prior=None):
         chains, margins, diag, trace, safe = chain_ensemble(x, groups, frozen.focal_columns, arm, cfg, kernel, n)
 
     successful = 0
+    retained_chain_metrics = {key: [[] for _ in range(cfg["n2_chains"])] for key in ("T_G", "T_L")}
     retained = out / "witness_inputs"
     retained.mkdir()
     for rep in range(repetitions if safe else 0):
@@ -131,7 +131,12 @@ def null_stage(frozen, arm, n, out, prior=None):
         if arm != "N0" and (full and rep < 20 or not full and rep == 0):
             sparse.save_npz(retained / f"rep-{rep:03d}.npz", simulated)
         simulated_joint += joint_count(focal, valid)
-        metrics.extend(dict(arm=arm, replicate=rep, **row) for row in pair_metrics(focal, valid))
+        observed_metrics = pair_metrics(focal, valid)
+        metrics.extend(dict(arm=arm, replicate=rep, **row) for row in observed_metrics)
+        if arm.startswith("N2"):
+            for row in observed_metrics:
+                if row["threshold"] == .8 and row["metric"] in retained_chain_metrics:
+                    retained_chain_metrics[row["metric"]][rep % len(chains)].append(row["value"])
         if full:
             for scope, indexes in frozen.scopes.items():
                 if scope == "all" or arm == "N0" and scope.startswith("holdout"):
@@ -141,6 +146,20 @@ def null_stage(frozen, arm, n, out, prior=None):
         successful += 1
         if successful == 1 or successful % 20 == 0:
             print(f"{arm} n={n} completed null draws {successful}/{repetitions}", flush=True)
+
+    retained_mixing = True
+    if arm.startswith("N2") and safe:
+        for statistic, chain_values in retained_chain_metrics.items():
+            common = min(map(len, chain_values))
+            proof = diagnose([values[:common] for values in chain_values])
+            if full:
+                retained_mixing &= (proof["status"] == "ok" and proof["rhat"] <= cfg["n2_max_rhat"]
+                                    and proof["ess"] >= cfg["n2_min_ess"])
+            diag.append(dict(arm=arm,n=n,record="retained_draw_mixing",statistic=statistic,
+                             draw_count_used=common*len(chains),**proof))
+        for chain_number, chain in enumerate(chains):
+            for state in chain.diagnostics(per_cohort=True):
+                diag.append(dict(arm=arm,n=n,record="retained_end_state",chain=chain_number,**state))
 
     if full:
         for scope, indexes in frozen.scopes.items():
@@ -154,10 +173,13 @@ def null_stage(frozen, arm, n, out, prior=None):
         if rows:
             write_tsv(out / name, rows)
     np.savez_compressed(out / "pair_joint_histograms.npz", observed=realized_joint, simulated=simulated_joint)
-    status = "pass" if successful == repetitions else (
-        "insufficient_mixing" if not safe else "incomplete_valid_draws")
+    if not safe or not retained_mixing:
+        status = "insufficient_mixing"
+    else:
+        status = "pass" if successful == repetitions else "incomplete_valid_draws"
     write_json(out / "stage.json", dict(arm=arm, n=n, requested=repetitions, valid=successful, status=status,
                                        failed_attempts=len(failures), elapsed_seconds=time.monotonic()-elapsed,
+                                       retained_mixing_pass=retained_mixing if arm.startswith("N2") and safe and full else None,
                                        rng_seed=cfg["seed"], parameters_sha256=sha256(HERE / "parameters.json")))
     print(f"{arm} n={n} {status} {successful}/{repetitions}", flush=True)
 
