@@ -1,0 +1,13 @@
+phase	arm	n	requested	valid	stage_status	failed_attempts
+pilot	N0	480	20	20	pass	0
+pilot	N1	480	20	20	pass	0
+pilot	N2a	480	20	20	pass	0
+pilot	N2b	480	20	20	pass	0
+pilot	N0	2000	20	20	pass	0
+pilot	N1	2000	20	20	pass	0
+pilot	N2a	2000	20	20	pass	0
+pilot	N2b	2000	20	20	pass	0
+full	N0	19689	20	20	pass	0
+full	N1	19689	199	199	pass	0
+full	N2a	19689	199	199	pass	0
+full	N2b	19689	199	199	pass	0
