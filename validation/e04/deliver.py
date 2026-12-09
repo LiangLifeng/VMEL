@@ -115,6 +115,41 @@ def summary_groups(rows, keys, value):
             for key,values in sorted(grouped.items())]
 
 
+def anchor_recurrence(aligned):
+    by_refit = defaultdict(list)
+    for row in aligned:
+        if (row["scope"] == "matched_refit" and row["rank_left"]=="3"
+                and row["rank_right"] in {"4","10"}
+                and row.get("weight_scope","") in {"","all_defined"}):
+            by_refit[row["n"],row["arm"],row["rank_right"],row["repeat"]].append(row)
+    by_arm = defaultdict(list)
+    for (size,arm,rank,repeat), candidates in by_refit.items():
+        single = [r for r in candidates if r["status"]=="converged_pair" and r.get("match_kind")=="single"]
+        anchors = {r["left_label"]:r for r in single
+                   if r["left_label"] in {"Lc","Li"} and r["left_label_unique"]=="True"}
+        retained = {name for name,r in anchors.items()
+                    if r["right_label"]==name and r["right_label_unique"]=="True"}
+        third = None
+        if len(single)==3 and len(anchors)==2:
+            third = next(r for r in single if r["left_label"] not in anchors)
+        child = next((r for r in candidates if third and r.get("match_kind")=="composite"
+                      and r["left_component"]==third["left_component"]),None)
+        by_arm[size,arm,rank].append(dict(
+            defined=len(single)==3, lc_at_rank3="Lc" in anchors, li_at_rank3="Li" in anchors,
+            lc_retained="Lc" in retained, li_retained="Li" in retained, both_retained=len(retained)==2,
+            both_retained_unambiguous=len(retained)==2 and all(r["ambiguous_primary"]=="False" for r in anchors.values()),
+            third_identifiable=third is not None, third_splits=child is not None,
+            third_merge_improvement=known_float(third["weight_mae"])-known_float(child["weight_mae"]) if child else None,
+        ))
+    results = []
+    for (size,arm,rank), values in sorted(by_arm.items()):
+        counts = {key:sum(row[key] for row in values) for key in values[0] if key!="third_merge_improvement"}
+        improvement = summarize([row["third_merge_improvement"] for row in values])
+        results.append(dict(n=size,arm=arm,rank_left=3,rank_right=rank,requested_refits=len(values),**counts,
+                            **{f"third_merge_improvement_{key}":value for key,value in improvement.items()}))
+    return results
+
+
 def model_evidence(root,out,cfg):
     directories = [root/"observed",root/"holdout"]
     for n in cfg["refit_sizes"]:
@@ -133,6 +168,7 @@ def model_evidence(root,out,cfg):
             write_tsv(out/name,rows)
     aligned = output["nmf_rank_alignment.tsv"]
     region = output["regional_reconstruction.tsv"]
+    write_tsv(out/"matched_anchor_recurrence.tsv",anchor_recurrence(aligned))
     comp = [r for r in aligned if r["scope"]=="matched_refit" and r.get("weight_scope") in {"all_defined","high_weight_union"}
             and r.get("rank_left")=="3" and r.get("rank_right") in {"4","10"} and r["status"]=="converged_pair"
             and r.get("left_label_unique")=="True"]
@@ -165,18 +201,21 @@ def materialize(frozen, root, out, commit):
     plots = out/"figures"
     plots.mkdir()
     clean_style()
-    full, gradient, cohort = collect_nulls(root,out,frozen)
+    full, gradient, _ = collect_nulls(root,out,frozen)
     tables = model_evidence(root,out,frozen.config)
-    geometric_views(frozen,full,plots)
+    private_view = root/f"private-points-{out.name}.html"
+    geometric_views(frozen,full,plots,private_view)
     pair_charts(full,gradient,plots)
     simplex_demo(root/"pilot-480-N0/low_dimensional.npz",plots,frozen.config)
     model_charts(tables["nmf_rank_alignment.tsv"],tables["regional_reconstruction.tsv"],plots)
-    paths = [r for r in root.glob("**/stage.json")] + list((root/"log").glob("*.status"))
+    paths = ([r for r in root.glob("**/stage.json")] + list((root/"log").glob("*.status"))
+             + list(root.glob("*.sbatch")) + list(root.glob("native-*/*.json")))
     write_json(out/"manifest.json",dict(analysis_base=frozen.config["baseline"],delivery_commit=commit,
                 python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,sklearn=sklearn.__version__,
                 parameters=frozen.config, e03b_commit=frozen.b_manifest["source_commit"],
                 input_audit_sha256=sha256(root/"freeze/input_audit.json"),
                 clinical_labels_used=False, run_receipts=file_records(root,sorted(paths)),
+                private_view=file_records(root,[private_view]),
                 files=file_records(out,sorted(path for path in out.rglob("*") if path.is_file()))))
     print(f"E04 aggregate evidence verified from {len(paths)} receipts; outputs={out}",flush=True)
 

@@ -39,7 +39,7 @@ def count_grid(xyz, reference, bins):
     return np.column_stack([edges[pos[:,i],i] for i in range(3)]), counts[occupied]
 
 
-def geometric_views(frozen, stages, out):
+def geometric_views(frozen, stages, out, private_path):
     reference = frozen.real_coords["hellinger"][:,:3]
     scores = {"observed":reference}
     for stage in stages:
@@ -76,6 +76,24 @@ def geometric_views(frozen, stages, out):
     plot.update_layout(title="VMEL E04 · fixed Hellinger reference · aggregate cells ≥ 5",
                        margin=dict(l=12,r=12,t=68,b=12),height=610,showlegend=False)
     plot.write_html(out/"fixed_reference_3d.html",include_plotlyjs=True,full_html=True)
+    make_private_view(scores, private_path)
+
+
+def make_private_view(scores, path):
+    """Keep unrestricted point resolution on the authorized compute workspace."""
+    scenes = make_subplots(rows=1,cols=len(scores),specs=[[{"type":"scene"} for _ in scores]],
+                           subplot_titles=list(scores),horizontal_spacing=.03)
+    union = np.concatenate(list(scores.values()))
+    axis_labels = {f"{name}axis":dict(title=f"PC{i+1}",range=[union[:,i].min(),union[:,i].max()])
+                   for i,name in enumerate("xyz")}
+    for col,(arm,coords) in enumerate(scores.items(),1):
+        scenes.add_trace(go.Scatter3d(x=coords[:,0],y=coords[:,1],z=coords[:,2],mode="markers",
+                                     name=arm, hoverinfo="skip",
+                                     marker=dict(size=1.65,color=COLORS[arm],opacity=.45)),row=1,col=col)
+        scenes.update_scenes(**axis_labels,aspectmode="data",row=1,col=col)
+    scenes.update_layout(title="VMEL E04 · fixed Hellinger reference · private point-level review",
+                         margin=dict(l=12,r=12,t=68,b=12),height=610,showlegend=False)
+    scenes.write_html(path,include_plotlyjs=True,full_html=True)
 
 
 def pair_charts(full, summary, out):

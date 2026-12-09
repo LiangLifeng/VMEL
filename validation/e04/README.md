@@ -27,3 +27,22 @@ For the frozen cohort holdouts, match on a 2,000-row training witness or all ava
 The matched refits use 20 seed-dependent subsets at each of 2,000 and 5,000. Accepted sparse null draws are matched by row positions to the real data. Sample positions with an empty N1 result are excluded from all matched arms for that draw. The full-feature Dirichlet arm uses the shared sample size and the same train-only concentration. Original row composition determines the real strata. Each simulated row's composition determines its null stratum. Preserve regional denominators and reporting of gains and losses separately.
 
 Diagnostic references include [fixed-margin swaps](https://doi.org/10.1890/03-0101), [split rank and folded R-hat](https://doi.org/10.1214/20-BA1221), and [local likelihood-based dimension](https://papers.nips.cc/paper/2004/hash/74934548253bcab8490ebd74afed7031-Abstract.html). Four chains share the observed feasible starting state and have independent random streams. The practical diagnostics cannot verify mixing across disconnected components of the state space.
+
+## Reproduce the run
+
+Pass the frozen E03-B output, E03-C run and E03-C delivery manifest as absolute input paths. The destination of each command is a new directory under the authorized study run. These commands show one arm and one witness. The parameters file and recorded job invocations give the full sweep.
+
+```bash
+e04=validation/e04
+common=(--e03b "$E03B_OUTPUT" --e03c "$E03C_RUN" --e03c-delivery "$E03C_DELIVERY_MANIFEST")
+python -B -m unittest discover -s "$e04" -p 'test_*.py'
+python -B "$e04/run.py" "${common[@]}" --output "$E04_RUN/freeze" freeze
+python -B "$e04/stages.py" "${common[@]}" --output "$E04_RUN/observed" observed
+python -B "$e04/run.py" "${common[@]}" --output "$E04_RUN/pilot-2000-N2b" null N2b 2000
+python -B "$e04/run.py" "${common[@]}" --output "$E04_RUN/full-N2b" null N2b full --pilot-root "$E04_RUN"
+python -B "$e04/stages.py" "${common[@]}" --output "$E04_RUN/holdout" holdout
+python -B "$e04/stages.py" "${common[@]}" --output "$E04_RUN/witness-2000-0" witness "$E04_RUN" 2000 0
+python -B "$e04/deliver.py" "${common[@]}" --output "$E04_DELIVERY" "$E04_RUN" "$(git rev-parse HEAD)"
+```
+
+Dependencies are Python, NumPy, SciPy, scikit-learn, Matplotlib, Plotly and a C++17 compiler. A host with the compiler can prepare the shared kernel. Set `VMEL_E04_NATIVE_LIBRARY` to its path and provide the adjacent JSON with the SHA-256 of the source and the binary. This layout was used on the Slurm workers. The run root contains the generated inputs, repeat-level diagnostics and operational receipts. The delivery directory contains review aggregates, binned figures and a manifest referencing the calculation receipts.
