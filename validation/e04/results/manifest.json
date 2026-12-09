@@ -1,0 +1,137 @@
+{
+  "analysis_base": "a101bd5ee4002e65deda631ac36b3735f4328a5b",
+  "delivery_commit": "0a315f72470688f9f8aed1173b7ce4399f9f6e4a",
+  "e03b_commit": "100e2619574bb807ca0f156df7001fb18af47303",
+  "clinical_labels_used": false,
+  "parameters": {
+    "baseline": "a101bd5ee4002e65deda631ac36b3735f4328a5b",
+    "seed": 20261209,
+    "thresholds": [
+      0.6,
+      0.8,
+      0.9
+    ],
+    "n0_alphas": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "n0_full_repeats": 20,
+    "pilot_sizes": [
+      480,
+      2000
+    ],
+    "pilot_repeats": 20,
+    "full_repeats": 199,
+    "refit_sizes": [
+      2000,
+      5000
+    ],
+    "refit_ranks": [
+      3,
+      4,
+      5,
+      10
+    ],
+    "refit_k": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "refit_starts": [
+      1031,
+      2053,
+      3079
+    ],
+    "n1_max_empty_fraction": 0.01,
+    "n1_large_cohort_min": 100,
+    "n1_large_cohort_max_empty_fraction": 0.05,
+    "n2_positive_bin_breaks": [
+      0.001,
+      0.01,
+      0.05,
+      0.2,
+      0.5,
+      0.8
+    ],
+    "n2_chains": 4,
+    "n2_warmup_sweeps": [
+      24,
+      72,
+      216
+    ],
+    "n2_draw_spacing_sweeps": 3,
+    "n2_diagnostic_draws": 24,
+    "n2_min_acceptance": 0.005,
+    "n2_min_support_loss": 0.2,
+    "n2_min_dominant_set_change": 0.1,
+    "n2_min_rare_slot_change": 0.15,
+    "n2_rare_prevalence": 0.01,
+    "n2_max_rhat": 1.15,
+    "n2_min_ess": 20,
+    "geometry_witness": 480,
+    "jsd_witness": 160,
+    "grid_bins": 18,
+    "holdouts": [
+      "PRJEB37731",
+      "PRJEB74625",
+      "PRJNA1219227"
+    ]
+  },
+  "kind": "aggregate_only",
+  "delivery_manifest_sha256": "f6bfc14ed090ff9ad579d0a347924af00ebc8829b9568f4702df2ed292fce961",
+  "files": {
+    "null_stage_disposition.tsv": {
+      "bytes": 389,
+      "sha256": "74c32d5f5a32590dcaeeb53732481bfc5d942a80a0132ff40a959d5062af5384"
+    },
+    "pair_gradient_null_summary.tsv": {
+      "bytes": 49921,
+      "sha256": "ee41819c5254b47c9b3d69c453dc8d66080822440e0198632134c55fa0c81c26"
+    },
+    "matched_anchor_recurrence.tsv": {
+      "bytes": 2891,
+      "sha256": "a51aa7d58ae2351a8744c2da2a5259484e9c7a184f95114257ef0944dc7e4e11"
+    },
+    "matched_nmf_alignment_summary.tsv": {
+      "bytes": 22527,
+      "sha256": "49c216b9bbe06249f0c473dcffd224988b6fc5276a33ef0f89e676a5cda3f8ce"
+    },
+    "matched_geometry_summary.tsv": {
+      "bytes": 26935,
+      "sha256": "2ff81857cff8eac0b62dff627606526d2aac8daebfabc7584b27c9ed6a0832c7"
+    },
+    "matched_model_disposition_summary.tsv": {
+      "bytes": 4481,
+      "sha256": "5e68d7dfef2e24307a2a486b214b1ce69670d5f5aec668cd2df5f04df598c22a"
+    },
+    "matched_regional_summary.tsv": {
+      "bytes": 117124,
+      "sha256": "55e9337206fbbc8338ea02145e260173892afe7ad38b64dd5f13a040ecce6e3d"
+    },
+    "figures/fixed_reference_three_views.png": {
+      "bytes": 478366,
+      "sha256": "97f6120dc5c6f11680dba0e55f0791afccea2e08910d01bcf31f164dcc4a835b"
+    },
+    "figures/gradient_null_intervals.png": {
+      "bytes": 34612,
+      "sha256": "efa7acfed3d03591da50ef44f86f82be768deb3d602084ebb700b3ddc0f17b32"
+    },
+    "figures/n0_simplex_demo.png": {
+      "bytes": 1125911,
+      "sha256": "44b9aebf9242ec1de7d13dccf0c3ff2dea7aaaf7bfce34f7a34b9fba0309f6fc"
+    },
+    "figures/nmf_rank_evolution.png": {
+      "bytes": 89720,
+      "sha256": "1f6d07dfe27d0ed960722eadd7646463a4ce6e36c78efdf06cada90b80042023"
+    },
+    "figures/regional_reconstruction.png": {
+      "bytes": 227559,
+      "sha256": "4797be0cbab77332a8a5c0df546bf34add9d03549da27fc6a621f8ec4d92428c"
+    }
+  }
+}
