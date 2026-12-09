@@ -10,7 +10,7 @@ from scipy import sparse
 from scipy.special import xlogy
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / name) for name in ("e03c", "e03b")]
+sys.path[:0] = [str(HERE), *(str(HERE.parent / name) for name in ("e03c", "e03b"))]
 from prepare import file_records, read_tsv, sha256, write_json, write_tsv
 from splits import cohort_split, sensitivity_draws
 
