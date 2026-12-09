@@ -1,0 +1,12 @@
+{
+  "development_base": "ec4f6d24f77ad1dc9461cf33c9cbe14acbf90209",
+  "grid_sizes": [9, 18, 36],
+  "primary_grid": 18,
+  "region_min_count": 10,
+  "display_regions_per_sign": 2,
+  "reference_quantiles": [0.025, 0.975],
+  "composition_band_threshold": 0.8,
+  "stability_sizes": [2000, 5000],
+  "stability_repeats": 20,
+  "stability_min_region_n": 10
+}
