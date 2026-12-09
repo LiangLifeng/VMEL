@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMEL landscape coverage</title>
+<style>
+:root{color:#14253a;background:#eef1f5;font:16px system-ui,sans-serif}body{margin:0}
+main{max-width:1100px;margin:auto;padding:clamp(12px,4vw,40px)}
+h1{font-size:clamp(1.3rem,4vw,2rem);margin:0 0 14px}
+.controls,.legend{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.controls{padding:10px 0 14px}
+select,button{font:inherit;border:1px solid #aab7c8;border-radius:7px;background:#fff;color:#14253a;padding:5px 8px}
+#scene{display:block;width:100%;height:clamp(360px,64vh,760px);background:#fbfcfe;border:1px solid #c7d0df;border-radius:9px;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+#stats{font-variant-numeric:tabular-nums;color:#0b6156}
+.legend{font-size:.9rem;margin-top:13px}
+.swatch{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:5px}
+.on{background:#167b72}.off{background:#7a8b9e}
+</style>
+<main>
+<h1>Observed ecological landscape coverage</h1>
+<div class="controls">
+<label>Source <select id="source"></select></label>
+<label>Records <select id="size"></select></label>
+<button id="reset">Reset view</button>
+<strong id="stats" aria-live="polite"></strong>
+</div>
+<canvas id="scene" tabindex="0" aria-label="Fixed Hellinger PCA voxel centers. Use arrows to rotate."></canvas>
+<div class="legend"><span><i class="swatch on"></i>Covered</span><span><i class="swatch off"></i>Reference only</span>
+<span id="note"></span><span>Drag or use arrow keys to rotate · scroll to zoom</span></div>
+</main>
+<script type="application/json" id="data">%%LANDSCAPE_DATA%%</script>
+<script>
+const data = JSON.parse(document.querySelector("#data").textContent);
+const canvas = document.querySelector("#scene"), ctx=canvas.getContext("2d");
+const source=document.querySelector("#source"), size=document.querySelector("#size");
+const names={G:"Global",H:"In-house China",O:"Global excluding in-house",Q:"Source-balanced draw"};
+const pct = new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:2});
+let current, angleX=-.39, angleY=.50, scale=1, origin;
+const min=[0,1,2].map(i=>Math.min(...data.points.map(p=>p[i])));
+const max=[0,1,2].map(i=>Math.max(...data.points.map(p=>p[i])));
+const middle=min.map((v,i)=>(v+max[i])/2), width=Math.max(...max.map((v,i)=>v-min[i]));
+const normalized=data.points.map(p=>p.map((v,i)=>(v-middle[i])/width));
+for(const key of Object.keys(names)) source.add(new Option(names[key],key));
+function listSizes() {
+  const old=size.value;
+  size.replaceChildren(...data.draws.filter(d=>d.pool===source.value).map(d=>new Option(d.n.toLocaleString(),d.n)));
+  if([...size.options].some(o=>o.value===old)) size.value=old;
+  else if([...size.options].some(o=>o.value==="698")) size.value="698";
+  update();
+}
+function update() {
+  current=data.draws.find(d=>d.pool===source.value && d.n===Number(size.value));
+  document.querySelector("#stats").textContent=pct.format(current.voxel)+" voxels · "+pct.format(current.mass)+" reference mass";
+  document.querySelector("#note").textContent=data.grid+"³ frozen grid · "+current.outside+" sampled outside · fixed repeat 1";
+  paint();
+}
+function project(p,w,h) {
+  const [x,y,z]=p, cy=Math.cos(angleY), sy=Math.sin(angleY), cx=Math.cos(angleX), sx=Math.sin(angleX);
+  const horiz=cy*x+sy*z, depth=cy*z-sy*x, vert=cx*y-sx*depth;
+  const span=Math.min(w,h)*.75*scale;
+  return [w/2+horiz*span,h/2-vert*span,sx*y+cx*depth];
+}
+function paint() {
+  const w=canvas.clientWidth,h=canvas.clientHeight,ratio=devicePixelRatio||1;
+  canvas.width=w*ratio; canvas.height=h*ratio; ctx.setTransform(ratio,0,0,ratio,0,0);
+  const dots=normalized.map((p,i)=>[...project(p,w,h),i]).sort((a,b)=>a[2]-b[2]);
+  for(const [x,y,z,i] of dots) {
+    ctx.beginPath(); ctx.arc(x,y,current.covered[i]?2.75:2.35,0,Math.PI*2);
+    ctx.fillStyle=current.covered[i]?"rgba(22,123,114,.78)":"rgba(122,139,158,.42)"; ctx.fill();
+  }
+  const start=project([-.58,-.54,-.5],w,h);
+  for(let i=0;i<3;i++){
+    const end=[-.58,-.54,-.5];end[i]+=.23;
+    const p=project(end,w,h); ctx.strokeStyle="#60748b"; ctx.lineWidth=1.1;
+    ctx.beginPath();ctx.moveTo(start[0],start[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+    ctx.fillStyle="#263a54";ctx.font="12px system-ui";ctx.fillText("PC"+(i+1),p[0]+3,p[1]-2);
+  }
+}
+canvas.addEventListener("pointerdown",e=>{origin=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(origin){angleY+=(e.clientX-origin[0])*.009;angleX+=(e.clientY-origin[1])*.009;origin=[e.clientX,e.clientY];paint();}});
+canvas.addEventListener("lostpointercapture",()=>origin=undefined);
+canvas.addEventListener("wheel",e=>{e.preventDefault();scale=Math.min(3,Math.max(.45,scale*Math.exp(-e.deltaY*.001)));paint();},{passive:false});
+canvas.addEventListener("keydown",e=>{
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+  e.preventDefault(); angleY+=({ArrowLeft:-.12,ArrowRight:.12}[e.key]||0);angleX+=({ArrowUp:-.12,ArrowDown:.12}[e.key]||0);paint();
+});
+document.querySelector("#reset").onclick=()=>{angleX=-.39;angleY=.50;scale=1;paint();};
+source.onchange=listSizes;size.onchange=update;window.addEventListener("resize",paint);
+listSizes();
+</script>
+</html>
