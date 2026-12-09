@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import ctypes
+import json
+import os
 import subprocess
 
 import numpy as np
@@ -9,7 +11,7 @@ from scipy import sparse
 from scipy.special import ndtri
 from scipy.stats import rankdata
 
-from core import HERE, focal_abundance, close_matrix, pair_metrics, rng_for, species_profile, summarize
+from core import HERE, focal_abundance, close_matrix, pair_metrics, rng_for, sha256, species_profile, summarize
 
 
 def row_slots(x):
@@ -180,8 +182,14 @@ def dirichlet(n, alpha, rng):
 
 
 def load_kernel(build):
-    lib = build / "e04-swaps.so"
-    if not lib.exists():
+    binary = os.environ.get("VMEL_E04_NATIVE_LIBRARY")
+    if binary:
+        lib = Path(binary)
+        proof = json.loads(lib.with_suffix(".json").read_text())
+        if sha256(HERE / "swaps.cpp") != proof["source_sha256"] or sha256(lib) != proof["binary_sha256"]:
+            raise ValueError("precompiled exchange kernel differs from its source or binary manifest")
+    else:
+        lib = build / "e04-swaps.so"
         subprocess.run(["c++", "-O3", "-std=c++17", "-fPIC", "-shared", str(HERE / "swaps.cpp"),
                         "-o", str(lib)], check=True)
     native = ctypes.CDLL(str(lib))
@@ -351,7 +359,7 @@ def chain_ensemble(x, groups, columns, arm, config, kernel, size_code):
             checks[item] = metrics
             logs.append(dict(arm=arm, n=x.shape[0], warmup_ladder=warm, record="mixing",
                              statistic=item, **metrics))
-        required = [margins.audit(chain.matrix(), arm)["status"] == "pass" for chain in chains]
+        required = [entry["status"] == "pass" for entry in constraints]
         required.extend(checks[item]["status"] == "ok" and checks[item]["rhat"] <= config["n2_max_rhat"]
                         and checks[item]["ess"] >= config["n2_min_ess"] for item in measures[:4])
         movement = (("acceptance","n2_min_acceptance"), ("support_loss","n2_min_support_loss"),
