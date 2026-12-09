@@ -13,3 +13,5 @@ R1-C uses the E04 matched 2,000 and 5,000 row witnesses and the archived rank an
 ## Run
 
 Run python -B validation/e04r1/test_residuals.py for the small controls. The HPC executor supplies the same E03-B and E03-C frozen paths as validation/e04 and the previous E04 run root through --e04-run. Run audit.py --pilot to exercise the path on the frozen 2,000 row witness. Run audit.py with a fresh output directory for the formal A/B audit. The A/B manifest records replay, archived witness equality, cohort accounting, grid closure and result digests. The formal data and intermediate region grid remain on authorized storage.
+
+Use stability.py with the completed A/B directory supplied to --ab. Run the witness command for both sizes and all 20 registered E04 repetitions. The collect command verifies their receipts. The comparison uses total variation of per-record composition weights after the E04 alignment. Within-rank seed pairs are averaged within each matched draw before comparing both arms. Rows with fewer than ten defined records on either side remain in the detailed table and are absent from the paired summaries.
