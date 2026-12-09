@@ -39,6 +39,18 @@ def count_grid(xyz, reference, bins):
     return np.column_stack([edges[pos[:,i],i] for i in range(3)]), counts[occupied]
 
 
+def gallery(names, title):
+    columns = min(3, len(names))
+    rows = (len(names) + columns - 1)//columns
+    cells = [(i//columns + 1, i%columns + 1) for i in range(len(names))]
+    specs = [[{"type":"scene"} if (r,c) in cells else None for c in range(1,columns+1)]
+             for r in range(1,rows+1)]
+    fig = make_subplots(rows=rows,cols=columns,specs=specs,subplot_titles=list(names),
+                        horizontal_spacing=.035,vertical_spacing=.09)
+    fig.update_layout(title=title,margin=dict(l=18,r=18,t=68,b=18),height=432*rows+72,showlegend=False)
+    return fig, cells
+
+
 def geometric_views(frozen, stages, out, private_path):
     reference = frozen.real_coords["hellinger"][:,:3]
     scores = {"observed":reference}
@@ -62,38 +74,34 @@ def geometric_views(frozen, stages, out, private_path):
                 panel.set_title(name,loc="left",fontweight="bold")
     fig.suptitle("Fixed Hellinger reference   |   counts in shared 3D bins ≥ 5",fontweight="bold")
     save(fig,out/"fixed_reference_three_views.png")
-    plot = make_subplots(rows=1,cols=len(grids),specs=[[{"type":"scene"} for _ in grids]],
-                         subplot_titles=list(grids),horizontal_spacing=.03)
-    for col,(name,(xyz,n)) in enumerate(grids.items(),1):
+    plot, cells = gallery(grids,"VMEL E04 · fixed Hellinger reference · aggregate cells ≥ 5")
+    for ((name,(xyz,n)),(row,col)) in zip(grids.items(),cells,strict=True):
         plot.add_trace(go.Scatter3d(x=xyz[:,0],y=xyz[:,1],z=xyz[:,2],mode="markers",name=name,
                                    customdata=n,hovertemplate="PC1 %{x:.3f}<br>PC2 %{y:.3f}<br>PC3 %{z:.3f}<br>Bin count %{customdata}<extra></extra>",
                                    marker=dict(size=3+4*np.log1p(n)/max(maximum,1.),color=np.log1p(n),
                                                cmin=0,cmax=maximum,colorscale="Viridis",opacity=.8,showscale=False)),
-                       row=1,col=col)
-        xyz_axes = {f"{axis}axis":dict(title=f"PC{i+1}",range=[reference[:,i].min(),reference[:,i].max()])
+                       row=row,col=col)
+        xyz_axes = {f"{axis}axis":dict(title=f"PC{i+1}",range=[reference[:,i].min(),reference[:,i].max()],
+                                      tickfont=dict(size=10))
                     for i,axis in enumerate("xyz")}
-        plot.update_scenes(**xyz_axes,aspectmode="data",row=1,col=col)
-    plot.update_layout(title="VMEL E04 · fixed Hellinger reference · aggregate cells ≥ 5",
-                       margin=dict(l=12,r=12,t=68,b=12),height=610,showlegend=False)
-    plot.write_html(out/"fixed_reference_3d.html",include_plotlyjs=True,full_html=True)
+        plot.update_scenes(**xyz_axes,aspectmode="data",camera=dict(eye=dict(x=1.65,y=1.65,z=1.4)),row=row,col=col)
+    plot.write_html(out/"fixed_reference_3d.html",include_plotlyjs=True,full_html=True,
+                    config=dict(displaylogo=False,responsive=True))
     make_private_view(scores, private_path)
 
 
 def make_private_view(scores, path):
     """Keep unrestricted point resolution on the authorized compute workspace."""
-    scenes = make_subplots(rows=1,cols=len(scores),specs=[[{"type":"scene"} for _ in scores]],
-                           subplot_titles=list(scores),horizontal_spacing=.03)
+    scenes, cells = gallery(scores,"VMEL E04 · fixed Hellinger reference · private point-level review")
     union = np.concatenate(list(scores.values()))
     axis_labels = {f"{name}axis":dict(title=f"PC{i+1}",range=[union[:,i].min(),union[:,i].max()])
                    for i,name in enumerate("xyz")}
-    for col,(arm,coords) in enumerate(scores.items(),1):
+    for ((arm,coords),(row,col)) in zip(scores.items(),cells,strict=True):
         scenes.add_trace(go.Scatter3d(x=coords[:,0],y=coords[:,1],z=coords[:,2],mode="markers",
                                      name=arm, hoverinfo="skip",
-                                     marker=dict(size=1.65,color=COLORS[arm],opacity=.45)),row=1,col=col)
-        scenes.update_scenes(**axis_labels,aspectmode="data",row=1,col=col)
-    scenes.update_layout(title="VMEL E04 · fixed Hellinger reference · private point-level review",
-                         margin=dict(l=12,r=12,t=68,b=12),height=610,showlegend=False)
-    scenes.write_html(path,include_plotlyjs=True,full_html=True)
+                                     marker=dict(size=1.65,color=COLORS[arm],opacity=.45)),row=row,col=col)
+        scenes.update_scenes(**axis_labels,aspectmode="data",camera=dict(eye=dict(x=1.65,y=1.65,z=1.4)),row=row,col=col)
+    scenes.write_html(path,include_plotlyjs=True,full_html=True,config=dict(displaylogo=False,responsive=True))
 
 
 def pair_charts(full, summary, out):
