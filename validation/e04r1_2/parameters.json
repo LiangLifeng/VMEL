@@ -1,0 +1,41 @@
+{
+  "schema": "vmel_e04_r1_2.v1",
+  "primary_cohort": "PRJNA1219227",
+  "secondary_cohorts": [
+    "PRJEB74625",
+    "PRJEB37731"
+  ],
+  "e03b_release": "cf313be838b49ca6117024efe88b0fe49be2ee3f",
+  "e03c_release": "a101bd5ee4002e65deda631ac36b3735f4328a5b",
+  "e04_base": "ec4f6d24f77ad1dc9461cf33c9cbe14acbf90209",
+  "r1_ab_commit": "5a7adfcbcd0124f3ca55e811a9f13cf93fd5a940",
+  "r1_final": "f4fe51fdb12d713ecb1ea0e637212aff8303d3aa",
+  "r11_original": "5d95598e9907aa38c6cc63b4fc96c4823c557dd3",
+  "r11_repair": "9a8dd85b30c6215f9d3e80a3afa61f55a194e091",
+  "seed": 20261210,
+  "primary_grid": 18,
+  "n2b_pilot": 20,
+  "n2b_full": 199,
+  "signature_matching_distance": 0.2,
+  "signature_matching_rule": "same sign and all Hellinger distances at or below threshold; preserve ambiguity and unmatched",
+  "source_sizes": [
+    100,
+    250,
+    500,
+    698,
+    1000,
+    1272,
+    1316,
+    1500,
+    2000,
+    3000,
+    5000,
+    7000,
+    9000,
+    9673
+  ],
+  "source_repeats": 100,
+  "source_knn_repeats": 20,
+  "source_witness_n": 2000,
+  "source_knn_block": 96
+}
