@@ -26,3 +26,17 @@ For formal execution, use new paths for discovery, projection and review. Replac
 - Exact sensitivity excludes both sides' cross-role equality links with their known identity connections. It then selects the first frozen row for each composition within each role. The primary split keeps exact repeated compositions as part of the record distribution and reports cross-role duplicates. Component counts with links and unlinked record placeholders are reported separately. BioSample and subject describe distinct units.
 - Within-evaluation sensitivities score known identifiers, one record per known BioSample/component, known subject one-visit and exact profiles separately. Their same-row null slices, when available, derive from the held-out cohort's independently fitted N2b. The full evaluation arm is the cohort-specific estimate. Blank numeric cells encode unavailable values with disposition fields.
 - Figure HTML is a local aggregate view. The training masks, indices, full signatures and restricted inputs reside in the project compute environment. Science acceptance and expansion to the other registered cohorts follow review of the primary result.
+
+## Source matching on the primary fold
+
+After a verified formal primary result, run the source-specific stage with the same frozen reference, using the exact primary analysis SHA for its input manifests and the source-comparison code SHA for its output manifest.
+
+~~~sh
+python -B "$CHECKOUT/validation/e04r1_2/test_matched_sources.py"
+python -B "$CHECKOUT/validation/e04r1_2/matched_sources.py" \
+  --e03b "$E03B" --e03c "$E03C" --e03c-delivery "$E03C_DELIVERY" \
+  --split "$SPLIT" --freeze "$FREEZE" --review "$REVIEW" --commit "$PRIMARY_SHA" \
+  --source-commit "$SHA" --output "$SOURCES"
+~~~
+
+The primary H/O benchmarks use the unchanged strict record-level training mask across all source sensitivities. Q controls the composition of O by randomly ordering cohorts, then drawing within each with a capacity-limited round robin. Source-equal reference weights are available separately from natural reference counts. The independent distance unit is a fixed identity-separated query record within each comparison, with the same query and training n for the within- and cross-source curves. Density and occupancy use 100 nested draws. Full-space Hellinger summaries use 20 draws and preserve all distances in private arrays to make the repeated exact search tractable. Known-only subject and component arms remain explicitly unassessed at sizes exceeding their shared capacity.
