@@ -21,6 +21,10 @@ def render(out):
                    and r["reference"]=="strict_train_reference" and r["metric"]==metric]
             n=line(ax,shown,label,COLORS[group],100)
         scaled_n(ax,n)
+        ticks=list(ax.get_xticks())
+        if n[-1] not in ticks:
+            ticks.append(n[-1])
+            ax.set_xticks(ticks,[f"{tick:,.0f}" for tick in ticks])
         ax.set_ylim(0,103)
         ax.set_title(title,loc="left",fontweight="bold")
         ax.set_ylabel("Strict training reference covered (%)")
@@ -52,7 +56,7 @@ def render(out):
     regions=read_tsv(out/"source_region_occupancy.tsv")
     chosen=3000
     groups=("records","identity_component_one","exact_unique","unknown_no_keys")
-    labels=("Records","One per linked group\\n+ unlinked records","Exact profiles","No identity keys")
+    labels=("Records","One per linked group\n+ unlinked records","Exact profiles","No identity keys")
     fig,ax=plt.subplots(figsize=(8.4,4.35))
     for j,scheme in enumerate(groups):
         for group,offset in (("H",-.12),("O",.12)):
