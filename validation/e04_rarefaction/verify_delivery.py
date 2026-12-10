@@ -40,7 +40,10 @@ def verify(root, expected_sha):
                 if group in ("G","Q"):
                     assert float(last["median"]) == 1.
     theory = [r for r in grids if r["theory_mean"]]
-    assert theory and all(r["theory_status"] == "pass" for r in theory)
+    assert theory and all(r["theory_status"] == "pass" and not r["theory_reason"] for r in theory)
+    missing_theory = [r for r in grids if not r["theory_mean"]]
+    assert missing_theory and all(r["theory_status"] == "not_applicable" and r["theory_reason"]
+                                  for r in missing_theory)
     with np.load(root/"fullspace_indices.npz") as archive:
         domains = {key.split("/")[0] for key in archive.files}
         for domain in domains:

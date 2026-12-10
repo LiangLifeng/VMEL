@@ -4,7 +4,15 @@ This experiment measures how finite record collections represent the frozen E03-
 
 ## Execution
 
-Use Python with NumPy, SciPy and Matplotlib. Set BLAS threads to match allocated CPUs. Run the synthetic controls, then the workflow from a fresh working directory on authorized compute. E03-B and E03-C inputs and the historical full E04 N2b and R1 A/B directories are required.
+Use CPython 3.14.3 with the versions in [requirements.txt](requirements.txt). The lock includes the inherited scikit-learn and Plotly imports as well as NumPy, SciPy, Matplotlib and their supporting packages. The installed version of each distribution is recorded by the isolated smoke test. Set BLAS threads to match allocated CPUs.
+
+~~~sh
+python3.14 -m venv vmelenv
+vmelenv/bin/python -m pip install -r "$CHECKOUT/validation/e04_rarefaction/requirements.txt"
+. vmelenv/bin/activate
+~~~
+
+For formal N2b replay, the project runtime can supply the certified native library via the documented environment variable. Building a replacement locally requires a C++17 compiler. Run the synthetic controls, then the workflow from a fresh working directory on authorized compute. E03-B and E03-C inputs and the historical full E04 N2b and R1 A/B directories are required.
 
 ~~~sh
 python -B "$CHECKOUT/validation/e04_rarefaction/test_rarefaction.py"

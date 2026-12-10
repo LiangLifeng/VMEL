@@ -10,7 +10,7 @@ from scipy.sparse import csr_matrix
 import run_rarefaction
 from field import grid_index
 from fullspace import distance_squared, evaluate, prefix_radii, sqrt_profiles
-from grid_analysis import coverage, hit_probability, prefix_counts, total_variation
+from grid_analysis import coverage, hit_probability, prefix_counts, summary_rows, total_variation
 from landscape_measures import delta_error, expected_count
 from null_audit import grad_flags, gradient_counts, gradient_ratios
 from sampling import composition_codes, drop_related, first_per_code, identity_components, quota_order
@@ -26,6 +26,25 @@ class RarefactionTests(unittest.TestCase):
             for k in (1,2,3):
                 actual = (samples>=k).mean(axis=0)
                 np.testing.assert_allclose(actual,hit_probability(counts,n,len(rows),k),atol=1e-14)
+
+    def test_analytic_expectation_gate_accepts_values_and_rejects_failures(self):
+        draw = dict(pool="G",reference="global_records",grid=18,n=698,stratum="all",
+                    voxel_1=.6,reference_voxels=10,mass_ceiling=1.,mass_reachable=1.,
+                    method="uniform_records")
+        key = ("G","global_records",18,698,"all","voxel_1")
+        config = dict(max_mc_se=6.5,coverage_targets=[.90,.95,.99])
+        for numeric_type in (float, np.float64):
+            with self.subTest(numeric_type=numeric_type):
+                rows = summary_rows([draw],{key:numeric_type(.6)},100,config)
+                self.assertEqual(rows[0]["theory_status"],"pass")
+                self.assertIsNone(rows[0]["theory_reason"])
+                with self.assertRaisesRegex(ValueError, "coverage expectation differs"):
+                    summary_rows([draw],{key:numeric_type(.2)},100,config)
+        rows = summary_rows([dict(draw,method="source_quota")],{},100,config)
+        self.assertEqual(rows[0]["theory_status"],"not_applicable")
+        self.assertEqual(rows[0]["theory_reason"],"no_uniform_expectation_for_quota")
+        absent = summary_rows([dict(draw,voxel_1=None)],{key:None},100,config)
+        self.assertEqual(absent[0]["theory_reason"],"no_defined_observations")
 
     def test_grid_overflow_nested_coverage_and_tv(self):
         bounds = np.array([[0.,0.,0.],[1.,1.,1.]])

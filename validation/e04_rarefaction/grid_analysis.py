@@ -77,19 +77,26 @@ def summary_rows(rows, expected, replicates, config):
             samples = [row[metric] for row in draws if row[metric] is not None]
             stat = summarize(samples)
             if not samples:
-                results.append(dict(info, metric=metric, **stat, status="empty_reference_stratum"))
+                results.append(dict(info, metric=metric, **stat, status="empty_reference_stratum",
+                                    theory_status="not_applicable", theory_reason="no_defined_observations"))
                 continue
             theory = expected.get((*group, metric))
             mc_se = float(np.std(samples, ddof=1) / np.sqrt(len(samples))) if len(samples) > 1 else 0.
             error = stat["mean"] - theory if theory is not None else None
-            mc_ok = abs(error) <= config["max_mc_se"] * mc_se + 2 / replicates if error is not None else None
-            if mc_ok is False:
-                raise ValueError(f"coverage expectation differs: {info} {metric}, {error}, SE {mc_se}")
+            if theory is None:
+                method = draws[0]["method"]
+                reason = {"source_quota": "no_uniform_expectation_for_quota",
+                          "frozen_49_witness": "fixed_witness_draws"}.get(method, "no_reference_expectation")
+            else:
+                reason = None
+                tolerance = config["max_mc_se"] * mc_se + 2 / replicates
+                if not abs(error) <= tolerance:
+                    raise ValueError(f"coverage expectation differs: {info} {metric}, {error}, SE {mc_se}")
             targets = {f"fraction_ge_{int(100*t)}": np.mean(np.asarray(samples) >= t - 5e-14)
                        for t in config["coverage_targets"]}
             row = dict(info, metric=metric, **stat, **targets, theory_mean=theory,
                        monte_carlo_se=mc_se, theory_error=error, theory_status=
-                       "pass" if mc_ok else "not_applicable", status="ok")
+                       "not_applicable" if theory is None else "pass", theory_reason=reason, status="ok")
             scale = draws[0]["reference_voxels"] if metric.startswith("voxel") else 1.
             row["mean_covered_count_or_mass"] = stat["mean"] * scale
             row["reference_voxels"] = draws[0]["reference_voxels"]
