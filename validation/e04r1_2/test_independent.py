@@ -8,12 +8,13 @@ from unittest.mock import patch
 import numpy as np
 from scipy.sparse import csr_matrix
 
-from context import CONFIG
+from context import CONFIG, sha256, write_json
 from field import grid_index
 from identity_audit import identity_split, verify_split
 from null_ensemble import estimate_null, role_config
 from project_holdout import evaluation_scopes, null_summary, region_scope_rows
-from train_space import freeze_pca, region_matching, summarize_train_grid
+from train_space import freeze_pca, region_matching
+from run_loco import pilot_reference_dirs, validate_owner_review
 
 
 class IndependentLandscapeTests(unittest.TestCase):
@@ -67,6 +68,42 @@ class IndependentLandscapeTests(unittest.TestCase):
                                   ["E01","E02","D01"],g,np.array([8,10,12]),.20)
         self.assertEqual([r["matching_status"] for r in summary],["ambiguous","unmatched","matched"])
         self.assertEqual(summary[0]["train_candidates"],"E01,E02")
+
+    def test_secondary_review_binds_formal_primary_digest_and_cohort(self):
+        with TemporaryDirectory() as name:
+            root=Path(name)
+            approval=root/"owner.json"
+            formal=root/"primary.json"
+            with self.assertRaisesRegex(ValueError,"requires the owner approval"):
+                validate_owner_review("PRJEB74625",approval,formal)
+            write_json(formal,dict(source_commit="A",cohort=CONFIG["primary_cohort"],pilot=False,
+                                   strict_main_ready=True,status="verification_pass",
+                                   retained_draw_target=CONFIG["n2b_full"],files={}))
+            write_json(approval,dict(owner_disposition="accepted_primary_result_and_authorized_secondary_folds",
+                                      authorized_cohorts=["PRJEB74625"],primary_cohort=CONFIG["primary_cohort"],
+                                      primary_source_commit="A",primary_review_sha256=sha256(formal)))
+            proof=validate_owner_review("PRJEB74625",approval,formal)
+            self.assertEqual(proof["primary_source_commit"],"A")
+            with self.assertRaisesRegex(ValueError,"does not authorize"):
+                validate_owner_review("PRJEB37731",approval,formal)
+            formal.write_text(formal.read_text()+"\n")
+            with self.assertRaisesRegex(ValueError,"does not authorize"):
+                validate_owner_review("PRJEB74625",approval,formal)
+
+    def test_pilot_freeze_and_holdout_can_use_independent_named_directories(self):
+        with TemporaryDirectory() as name:
+            root=Path(name)
+            freeze, projection=root/"train axes",root/"another"/"projected"
+            freeze.mkdir()
+            projection.mkdir(parents=True)
+            common=dict(cohort=CONFIG["primary_cohort"],source_commit="A",files={},retained_draw_target=20)
+            write_json(freeze/"freeze_manifest.json",common)
+            actual=projection/"pilot evaluation.json"
+            write_json(actual,dict(common,freeze_manifest_sha256=sha256(freeze/"freeze_manifest.json")))
+            self.assertEqual(pilot_reference_dirs(actual,freeze),(freeze,projection))
+            write_json(freeze/"freeze_manifest.json",dict(common,source_commit="other"))
+            with self.assertRaisesRegex(ValueError,"do not correspond"):
+                pilot_reference_dirs(actual,freeze)
 
     def test_failed_warmup_does_not_draw_or_supply_expectations(self):
         def forbidden(*args):

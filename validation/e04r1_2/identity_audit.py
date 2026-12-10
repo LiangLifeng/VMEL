@@ -159,7 +159,8 @@ def prepare(frozen, args, out):
                        e04=args.e04_run/"delivery-1040025/manifest.json",
                        r1=args.r1_ab/"manifest.json",r11=args.r11/"sampling_manifest.json")
     receipt(out,"split_manifest.json",status="pass",cohort=args.cohort,source_commit=args.commit,parameters=CONFIG,
-            inputs={k:{"path":str(v),"sha256":sha256(v)} for k,v in input_paths.items()},split_proofs=proofs)
+            inputs={k:{"path":str(v),"sha256":sha256(v)} for k,v in input_paths.items()},split_proofs=proofs,
+            primary_owner_review=args.owner_review_proof)
     print(f"{args.cohort}: identity-separated {len(fold['records'][0])} training / {original_n} evaluation records",flush=True)
 
 

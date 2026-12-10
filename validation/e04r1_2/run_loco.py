@@ -21,6 +21,36 @@ STAGES = ("prepare","discover","project","review")
 PACKAGES = ("numpy","scipy","scikit-learn","plotly","matplotlib","joblib","cloudpickle")
 
 
+def validate_owner_review(cohort, approval, formal_receipt):
+    if approval is None or formal_receipt is None or not approval.is_file() or not formal_receipt.is_file():
+        raise ValueError("secondary execution requires the owner approval and primary formal review files")
+    owner=json_at(approval)
+    evidence=verified(formal_receipt.parent,formal_receipt.name)
+    if (owner.get("owner_disposition")!="accepted_primary_result_and_authorized_secondary_folds"
+        or cohort not in owner.get("authorized_cohorts", [])
+        or owner.get("primary_cohort")!=CONFIG["primary_cohort"]
+        or owner.get("primary_review_sha256")!=sha256(formal_receipt)
+        or owner.get("primary_source_commit")!=evidence.get("source_commit")
+        or evidence.get("cohort")!=CONFIG["primary_cohort"] or evidence.get("pilot") is not False
+        or evidence.get("status")!="verification_pass" or evidence.get("strict_main_ready") is not True
+        or evidence.get("retained_draw_target")!=CONFIG["n2b_full"]):
+        raise ValueError("owner approval does not authorize this cohort on the accepted primary formal result")
+    return dict(approval_sha256=sha256(approval),primary_review_sha256=sha256(formal_receipt),
+                primary_source_commit=evidence["source_commit"])
+
+
+def pilot_reference_dirs(pilot_receipt, pilot_freeze):
+    if pilot_freeze is None:
+        raise ValueError("formal review requires --pilot-freeze for the frozen pilot discovery directory")
+    holdout=verified(pilot_receipt.parent,pilot_receipt.name)
+    frozen=verified(pilot_freeze,"freeze_manifest.json")
+    if (sha256(pilot_freeze/"freeze_manifest.json")!=holdout["freeze_manifest_sha256"]
+        or frozen["source_commit"]!=holdout["source_commit"] or frozen["cohort"]!=holdout["cohort"]
+        or frozen["retained_draw_target"]!=CONFIG["n2b_pilot"]):
+        raise ValueError("pilot discovery and projection receipts do not correspond")
+    return pilot_freeze,pilot_receipt.parent
+
+
 def check_delivery(frozen,args,out,reps):
     split, choices=read_split(frozen,args)
     trained=verified(args.freeze,"freeze_manifest.json")
@@ -35,6 +65,7 @@ def check_delivery(frozen,args,out,reps):
         if row["test_null_status"]!="pass" and row["delta_pp"]:
             raise ValueError("failed test null received a residual estimate")
     rows=read_tsv(args.holdout/"holdout_region_occupancy.tsv")
+    pilot_dirs=() if args.pilot else pilot_reference_dirs(args.pilot_receipt,args.pilot_freeze)
     for arm in ("records","exact_unique"):
         train=choices[arm+"_train"]
         trial=choices[arm+"_test"]
@@ -60,14 +91,11 @@ def check_delivery(frozen,args,out,reps):
         strict=Axes.load(args.freeze/arm/TRACK_B/"axes.npz")
         for name in ("basis","mean","bounds"):
             np.testing.assert_allclose(getattr(refit,name),getattr(strict,name),rtol=0,atol=3e-12)
-        if args.pilot:
-            continue
-        for job,sub in ((("freeze","train"),args.freeze),(("holdout","test"),args.holdout)):
-            a,b=job
-            current=json_at(sub/arm/(b+"_null")/"null_receipt.json")
-            prior=json_at(args.pilot_receipt.parent.parent/a/arm/(b+"_null")/"null_receipt.json")
+        for role,base,current_dir in zip(("train","test"),pilot_dirs,(args.freeze,args.holdout)):
+            current=json_at(current_dir/arm/(role+"_null")/"null_receipt.json")
+            prior=json_at(base/arm/(role+"_null")/"null_receipt.json")
             if prior["available"] and current["retained_hashes"][:CONFIG["n2b_pilot"]]!=prior["retained_hashes"]:
-                raise ValueError(f"formal N2b does not reproduce the pilot prefix: {arm}, {b}")
+                raise ValueError(f"formal N2b does not reproduce the pilot prefix: {arm}, {role}")
     from render_loco import render
     render(args.cohort,args.freeze,args.holdout,out)
     return test
@@ -77,12 +105,13 @@ def entry(args):
     started=monotonic()
     if args.cohort not in (CONFIG["primary_cohort"],*CONFIG["secondary_cohorts"]):
         raise ValueError("cohort is absent from the registered protocol")
-    if args.cohort!=CONFIG["primary_cohort"] and args.reviewed_primary is None:
-        raise ValueError("secondary cohort requires the project owner's primary validation review record")
+    args.owner_review_proof=None
+    if args.cohort!=CONFIG["primary_cohort"]:
+        args.owner_review_proof=validate_owner_review(args.cohort,args.reviewed_primary,args.primary_review_receipt)
     if not args.pilot and args.stage in ("discover","project","review"):
         if args.pilot_receipt is None:
             raise ValueError("the selected cohort requires the small pilot evidence")
-        pilot=json_at(args.pilot_receipt)
+        pilot=verified(args.pilot_receipt.parent,args.pilot_receipt.name)
         if (pilot.get("strict_main_ready") is not True or pilot["source_commit"]!=args.commit
             or pilot["cohort"]!=args.cohort or pilot["retained_draw_target"]!=CONFIG["n2b_pilot"]):
             raise ValueError("the main cohort did not pass the frozen pilot gate")
@@ -127,7 +156,7 @@ def main():
     p.add_argument("--cohort",default=CONFIG["primary_cohort"])
     for name in ("e03b","e03c","e03c-delivery","e04-run","r1-ab","r11","output"):
         p.add_argument("--"+name,required=True,type=Path)
-    for name in ("split","freeze","holdout","pilot-receipt","reviewed-primary"):
+    for name in ("split","freeze","holdout","pilot-receipt","pilot-freeze","reviewed-primary","primary-review-receipt"):
         p.add_argument("--"+name,type=Path)
     p.add_argument("--commit",required=True)
     p.add_argument("--pilot",action="store_true")
